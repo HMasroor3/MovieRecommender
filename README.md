@@ -25,6 +25,7 @@
 >    The user has two main ways of input for this project. One is applying a series of "filters" that will make the program output a list of movies that best match the filters. Second is an input of a movie name, and the program returning a list of related movies that the user might like.
  > * What are the features that the project provides?
 >    A filter system based on different categories, like genre, director, etc. Recommending related movies based on an input movie name. A "watch later" list, where the user can add all the movies they want to watch in the future. Because we want a feature for a watch list, we may want to add features like user profiles and a watch history, if time permits.
+>    
  > This description should be in enough detail that the TA/instructor can determine the complexity of the project and if it is sufficient for the team members to complete in the time allotted. 
  > 
  > You also need to set up an empty project board using GitHub projects (board view with columns for a scrum board). Make sure you add the board under your project repository. You should also add a `Product Backlog` and an `In testing` column. Please also rename the `TODO` column to `Sprint Backlog` and the `In Progress` column to `In Development`. All columns should be in the right order.
