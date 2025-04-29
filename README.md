@@ -1,36 +1,13 @@
- > As you complete each section you **must** remove the prompt text. Every *turnin* of this project includes points for formatting of this README so keep it clean and keep it up to date. 
- > Prompt text is any lines beginning with "\>"
- > Replace anything between \<...\> with your project specifics and remove angle brackets. For example, you need to name your project and replace the header right below this line with that title (no angle brackets). 
-# Movie Recommender
- > Your author list below should include links to all members GitHub (remove existing author).
+ # Movie Recommender
  
  > Authors: [Hooman Masroor](https://github.com/HMasroor3), [Marina Wild](https://github.com/marinawild), [Arsenii Vasilev](https://github.com/arsushin), [Samantha Placito Melendrez](https://github.com/splacito12)
 
- > You will be forming a group of **FOUR** students and working on an interesting project. The project has 4 phases, each one with specific requirements. A list of proposed project ideas that have been successful in previous quarters is listed in the project specifications document on Canvas. You can select an idea from the list and start thinking about the features you will implement. If you want to propose your own original idea, you will have to contact your instructor to discuss the project and obtain written permission before you submit your project proposal (Phase 1). The project work should be divided almost equally among team members. You can of course help each other, but it needs to be clear who will be responsible for which features. Additionally, you are expected to follow Scrum patterns, specifically the use of a Scrum (Project) board, Sprints, and Scrum meetings.
-
- > ## Expectations
- > * The backend of your project should be implemented in C++. If you wish to choose anoher programming language (e.g. Java, Python), please discuss with your lab TA to obtain permission.
- > * You can incorporate additional technologies/tools but they must be approved (in writing) by the instructor or the TA.
- > * Each member of the group **must** be committing code regularly and make sure their code is correctly attributed to them. We will be checking attributions to determine if there was equal contribution to the project.
- > * **Each member of the group must actively participate in the Github Project board, writing unit tests, and reviewing commited code.**
-> * All project phases are to be submitted to this GitHub repository. You should modify this README file to reflect the different phases of the project. In addition, you should regularly hold sprint meetings with your group. You will need to hold two to three scrum/check-in meetings with your lab TA/reader at different times in addition to the final demo.
-
 ## Project Description
- > Your project description should summarize the project you are proposing. Be sure to include:
- > * Why is it important or interesting to you?
 >    This project gives us the opportunity to apply some of the more complex data structures that we learned about, such as graphs, and there is a clear need for object oriented programming in this project. Classes are a crucial component of object-oriented programming and being able to apply our knowledge from previous cs courses to build a functional program is very interesting and fulfilling, and will even provide us with skills that can be applicable to future internships/jobs. Furthermore, we will also need to use databases for our project, which will be fun to learn about.
- > * What languages/tools/technologies do you plan to use? (This list may change over the course of the project)
->    We are planning on using C++ to implement the project. We also would need to find a movie dataset that contains attributes about the movie, such as genre, main actor, director, release year, language, etc. We will most likely use the Standard Template Library for data structures like maps and vectors and also an SQL-based database to store and query the data. Incorporating SQL is dependent on the time restraints of the project and if it will improve the overall quality of the final product. 
- > * What will be the input/output of your project?
->    The user has two main ways of input for this project. One is applying a series of "filters" that will make the program output a list of movies that best match the filters. Second is an input of a movie name, and the program returning a list of related movies that the user might like.
- > * What are the features that the project provides?
->    A filter system based on different categories, like genre, director, etc. Recommending related movies based on an input movie name. A "watch later" list, where the user can add all the movies they want to watch in the future. Because we want a feature for a watch list, we may want to add features like user profiles and a watch history, if time permits.
+>    We are planning on using C++ to implement the project. We also would need to find a movie dataset that contains attributes about the movie, such as genre, main actor, director, release year, language, etc. We will most likely use the Standard Template Library for data structures like maps and vectors and we also found a dataset on kaggle.com of 4,800 movies with titles, genres, actors, dates, languages, etc. 
+>    The user will be interacting with this application through the command line. The user has two main ways of input for this project. One is applying a series of "filters" that will make the program output a list of movies that best match the filters. Second is an input of a movie name, and the program returning a list of related movies that the user might like.
+>    Some features of our program are a filter system based on different categories, like genre, director, etc. Recommending related movies based on an input movie name. A "watch later" list, where the user can add all the movies they want to watch in the future. Because we want a feature for a watch list, we may want to add features like user profiles and a watch history, if time permits. We want to incorporate a "plan to watch" and an "already watched list", as well as the ability to store ratings for movies that were already watched.
 >    
- > This description should be in enough detail that the TA/instructor can determine the complexity of the project and if it is sufficient for the team members to complete in the time allotted. 
- > 
- > You also need to set up an empty project board using GitHub projects (board view with columns for a scrum board). Make sure you add the board under your project repository. You should also add a `Product Backlog` and an `In testing` column. Please also rename the `TODO` column to `Sprint Backlog` and the `In Progress` column to `In Development`. All columns should be in the right order.
-> 
-> Finally, one member from your team needs to submit the Project Group Signups form (link available on Canvas) to provide a link to your team's project repository before the deadline for this porposal phase.
  > ## Phase II
  > In addition to completing the "User Interface Specification" and "Class Diagram" sections below, you will need to:
  > * Create an "Epic" (note) for each feature. Place these epics in the `Product Backlog` column
