@@ -33,6 +33,7 @@
 > ![image](https://github.com/user-attachments/assets/74aa50bb-3d7c-4756-bfd5-ea8ccbb563f7)
 ## Class Diagram
  > Include a **class diagram(s)** for your project and a **description** of the diagram(s). Your class diagram(s) should include all the main classes you plan for the project. This should be in sufficient detail that another group could pick up the project this point and successfully complete it. Use proper UML notation (as discussed in the course slides).
+> ![UML CS100](https://github.com/user-attachments/assets/10f6e5d3-0c45-4e66-9455-ae4cfc0d83c5)
  
  > ## Phase III
  > You will need to schedule a check-in for the second scrum meeting with the same reader you had your first scrum meeting with (using Calendly). Your entire team must be present. This meeting will occur on week 8 during lab time.
