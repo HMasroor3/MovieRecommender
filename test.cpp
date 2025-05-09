@@ -1,0 +1,107 @@
+#include <iostream>
+#include <fstream>
+#include <sstream>
+#include <vector>
+#include <string>
+
+using namespace std;
+
+struct Movie {
+    int id;
+    string title;
+    string genre;
+    string language;
+    string releaseDate;
+    int runtime;
+    double rating;
+    int voteCount;
+    string cast;
+    string director;
+};
+
+class MovieList {
+    private:
+        vector<Movie> movieList;
+
+    public:
+        MovieList() {
+            std::ifstream file("movie_dataset.csv");
+            std::string line;
+
+            if (!file.is_open()) {
+                std::cerr << "Failed to open file.\n";
+            }
+
+            getline(file, line);
+
+            int i = 0;
+            while(getline(file, line) && i < 100) {
+                stringstream ss(line);
+                string input;
+                Movie movie;
+
+                getline(ss, input, ',');
+                if ( input.empty() ) {movie.id = 0;}
+                else {movie.id = stoi(input);}
+
+                getline(ss, movie.title, ',');
+                getline(ss, movie.genre, ',');
+                getline(ss, movie.language, ',');
+                getline(ss, movie.releaseDate, ',');
+
+                getline(ss, input, ',');
+                if ( input.empty() ) {movie.runtime = 0;}
+                else {movie.runtime = stoi(input);}
+                
+                getline(ss, input, ',');
+                if ( input.empty() ) {movie.rating = 0.0;}
+                else {movie.rating = stod(input);}
+
+                getline(ss, input, ',');
+                if ( input.empty() ) {movie.voteCount = 0;}
+                else {movie.voteCount = stoi(input);}
+
+                getline(ss, movie.cast, ',');
+                getline(ss, movie.director, ',');
+
+                movieList.push_back(movie);
+                i++;
+            }
+
+            file.close();
+        }
+
+        void PrintIndex(int i) {
+            // cout << movieList[i].id << "  X  "
+            //      << movieList[i].title << "  X  "
+            //      << movieList[i].language << "  X  "
+            //      << movieList[i].releaseDate << "  X  "
+            //      << movieList[i].runtime << "  X  "
+            //      << movieList[i].rating << "  X  "
+            //      << movieList[i].voteCount << "  X  "
+            //      << movieList[i].cast << "  X  "
+            //      << movieList[i].director << endl;
+            cout << (i+1) << ". " << movieList[i].title << " by " << movieList[i].director << endl;
+        }
+
+        void Func() {
+            cout << "We recommend " << movieList[0].title << " by " << movieList[0].director << endl;
+            cout << "We recommend " << movieList[1].title << " by " << movieList[1].director << endl;
+            cout << "We recommend " << movieList[10].title << " by " << movieList[1].director << endl;
+            cout << "Number of movies: " << movieList.size() << endl;
+        }
+};
+
+int main() {
+    MovieList list;
+
+    // list.PrintIndex(0);
+    // list.PrintIndex(1);
+    // list.Func();
+
+    for (int i = 0; i < 100; i++) {
+        list.PrintIndex(i);
+    }
+
+    return 0;
+}
