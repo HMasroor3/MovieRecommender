@@ -9,7 +9,8 @@
 >    Some features of our program are a filter system based on different categories, like genre, director, etc. Recommending related movies based on an input movie name. A "watch later" list, where the user can add all the movies they want to watch in the future. Because we want a feature for a watch list, we may want to add features like user profiles and a watch history, if time permits. We want to incorporate a "plan to watch" and an "already watched list", as well as the ability to store ratings for movies that were already watched.
 >    
 ### Navigation Diagram
-![User diagram](https://github.com/user-attachments/assets/944c58a0-ad86-46b9-b872-5a845cea1ff7)
+![User diagram](https://github.com/user-attachments/assets/1468d51e-078b-4d9a-8c01-394f27277894)
+
 
 
 ### Screen Layouts
