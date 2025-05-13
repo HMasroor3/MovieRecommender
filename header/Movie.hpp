@@ -12,7 +12,7 @@ class Movie{
         double rating;
         int voteCount;
         vector<string> cast;
-        string drector;
+        string director;
 }
 
 #endif
