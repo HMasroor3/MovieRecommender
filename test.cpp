@@ -3,6 +3,8 @@
 #include <sstream>
 #include <vector>
 #include <string>
+#include <cstdlib>
+
 
 using namespace std;
 
@@ -22,6 +24,7 @@ struct Movie {
 class MovieList {
     private:
         vector<Movie> movieList;
+        vector<Movie> tempList;
 
     public:
         MovieList() {
@@ -69,9 +72,11 @@ class MovieList {
             }
 
             file.close();
+
+            tempList = movieList;
         }
 
-        void PrintIndex(int i) {
+        void Print() {
             // cout << movieList[i].id << "  X  "
             //      << movieList[i].title << "  X  "
             //      << movieList[i].language << "  X  "
@@ -81,7 +86,11 @@ class MovieList {
             //      << movieList[i].voteCount << "  X  "
             //      << movieList[i].cast << "  X  "
             //      << movieList[i].director << endl;
-            cout << (i+1) << ". " << movieList[i].title << " by " << movieList[i].director << endl;
+            //cout << (i+1) << ". " << movieList[i].title << " by " << movieList[i].director << endl;
+
+            for(int i = 0; i < tempList.size(); i++) {
+                cout << (i+1) << ". " << tempList[i].title << " by " << tempList[i].director << endl;
+            }
         }
 
         void Func() {
@@ -89,6 +98,16 @@ class MovieList {
             cout << "We recommend " << movieList[1].title << " by " << movieList[1].director << endl;
             cout << "We recommend " << movieList[10].title << " by " << movieList[1].director << endl;
             cout << "Number of movies: " << movieList.size() << endl;
+        }
+
+        void Filter(int category, string filterInput) {
+            
+            for (int i = tempList.size() - 1; i >= 0; --i) {    
+                int res = tempList[i].genre.find(filterInput);
+	            if (res == string::npos) {
+                    tempList.erase(tempList.begin() + i);
+                }
+            }
         }
 };
 
@@ -99,9 +118,17 @@ int main() {
     // list.PrintIndex(1);
     // list.Func();
 
-    for (int i = 0; i < 100; i++) {
-        list.PrintIndex(i);
-    }
+
+    cout << "LIST: " << endl;
+    list.Print();
+
+    list.Filter(1, "Comedy");
+
+    cout << endl << "NEW LIST: " << endl;
+    list.Print();
+
+
+    //cout << "\033[2J\033[1;1H";
 
     return 0;
 }
