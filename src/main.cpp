@@ -7,11 +7,14 @@ using namespace std;
 enum { favorites, watchLater, watched };
 
 int main(){
+	User user;
+	string movie;
 	string user;
 	char selection;
 	do
 		cout << "Enter your Username: ";
 		getline(cin, user);
+		user->username = user;
 		cout << endl;
 	while(selection != 5){
 		cout << "-----------------------------------------" << endl;	
@@ -33,4 +36,28 @@ int main(){
 			       	cout << "---------------------" << endl;
 				cout << endl;
 				cout << "Choose a Filter: " << endl;
-					
+				cout << "  [a] Genre " << endl;
+				cout << "  [b] Director" << endl;
+				cout << "  [c] Language" << endl;
+				cout << "  [d] Release Year" << endl;
+				cout << "  [e] Actors " << endl;
+				cout << "  [f] Back to Main Menu" << endl;
+				cout << endl;
+				cout << "Enter a selection: " << endl;
+				cout << endl;
+			case 2:
+				cout << "-------------------------" << endl;
+				cout << "          MOVIE	" << endl;
+				cout << "     RECOMMENDATIONS " << endl;
+				cout << "-------------------------" << endl;
+				cout << endl;
+				cout << "Please enter Movie Name to receive tailored";
+				cout << "recommendations just for you:" << endl;
+				cout << endl;
+				getline(cin, movie);
+				user.getRecommendations();
+				cout << "Enter 1 for more recommendations or 2 to go back to Main Menu" << endl;
+			case 3:
+		}
+	}
+}	
