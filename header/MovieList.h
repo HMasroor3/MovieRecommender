@@ -1,5 +1,5 @@
-#ifndef MOVIELIST_HPP
-#define MOVIELIST_HPP
+#ifndef MOVIELIST_H
+#define MOVIELIST_H
 
 class MovieList{
     private:
