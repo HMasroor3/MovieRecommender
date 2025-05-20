@@ -1,5 +1,5 @@
-#ifndef MOVIE_HPP
-#define MOVIE_HPP
+#ifndef MOVIE_H
+#define MOVIE_H
 
 class Movie{
     public: 
