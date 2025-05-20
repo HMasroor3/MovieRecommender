@@ -1,6 +1,6 @@
-#include "movie.hpp" //whatever the movie name is 
-#ifndef USER_HPP
-#define USER_HPP
+#include "movie.h" //whatever the movie name is 
+#ifndef USER_H
+#define USER_H
 
 class User{
 	private:
