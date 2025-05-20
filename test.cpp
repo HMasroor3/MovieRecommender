@@ -100,11 +100,36 @@ class MovieList {
             cout << "Number of movies: " << movieList.size() << endl;
         }
 
+        enum FilterCategory {
+            Title, Genre, Language, Director, Cast
+        };
+
         void Filter(int category, string filterInput) {
-            
+            int res;
             for (int i = tempList.size() - 1; i >= 0; --i) {    
-                int res = tempList[i].genre.find(filterInput);
-	            if (res == string::npos) {
+                // int res = tempList[i].genre.find(filterInput);
+	            
+                switch(category) {
+                    case Title:
+                        res = tempList[i].title.find(filterInput);
+                        break;
+                    case Genre:
+                        res = tempList[i].genre.find(filterInput);
+                        break;
+                    case Language:
+                        res = tempList[i].language.find(filterInput);
+                        break;
+                    case Director:
+                        res = tempList[i].director.find(filterInput);
+                        break;
+                    case Cast:
+                        res = tempList[i].cast.find(filterInput);
+                        break;
+                    default:
+                        break;
+                }
+                
+                if (res == string::npos) {
                     tempList.erase(tempList.begin() + i);
                 }
             }
