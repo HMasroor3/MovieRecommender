@@ -1,6 +1,6 @@
-#include "../header/Movie.hpp"
-#include "../header/MovieList.hpp"
-#include "../header/user.hpp"
+#include "../header/Movie.h"
+#include "../header/MovieList.h"
+#include "../header/user.h"
 #include <iostream>
 
 #include <algorithm>
