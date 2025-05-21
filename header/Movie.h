@@ -13,6 +13,6 @@ class Movie{
         int voteCount;
         vector<string> cast;
         string director;
-}
+};
 
 #endif
