@@ -5,8 +5,23 @@
 
 using namespace std;
 
-//User rates movies they watched on a scale of 1-5
+// User rates movies they watched on a scale of 1-5
+void User::rateMovie(string movie, int rating) {
+  for (Movie &m : watched) {
+    if (m.getTitle() == movie) {
+      m.setRating(rating);
+      break;
+    } else {
+      cout << "The mentioned Movie isn't found in your watched list." << endl;
+    }
+  }
+}
 
-//Display the users watched list with the ratings the user gave to the movies
-
-
+// Create a function that displays the users watched list with the ratings the
+// user gave to the movie in that list
+void User::displayWatchedList() {
+  for (Movie &m : watched) {
+    cout << m.getTitle() << " : " << m.getRating() << endl;
+  }
+  return;
+}
