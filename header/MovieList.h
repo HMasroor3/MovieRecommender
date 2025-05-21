@@ -11,6 +11,6 @@ class MovieList{
         void Filter();
         void sort();
         void Reset();
-}
+};
 
 #endif
