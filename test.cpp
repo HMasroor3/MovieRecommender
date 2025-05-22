@@ -149,9 +149,6 @@ class MovieList {
                     case Director:
                         sort(tempList.begin(), tempList.end(), compareByDirector);
                         break;
-                    case Cast:
-                        
-                        break;
                     default:
                         break;
                 }
