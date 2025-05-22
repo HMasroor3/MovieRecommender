@@ -3,12 +3,12 @@
 
 class MovieList{
     private:
-        vector<Movie> database;
+        vector<Movie> movieList;
         vector<Movie> tempList;
     public:
         MovieList();
-        string Print();
-        void Filter();
+        void Print();
+        void Filter(int category, string filterInput);
         void sort();
         void Reset();
 };

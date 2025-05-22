@@ -1,4 +1,9 @@
-#include "movie.h" //whatever the movie name is 
+#include "../header/Movie.h"
+#include "../header/MovieList.h"
+#include <string>
+#include <vector>
+using namespace std;
+
 #ifndef USER_H
 #define USER_H
 
