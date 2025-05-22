@@ -4,7 +4,7 @@
 #include <vector>
 #include <string>
 #include <cstdlib>
-
+#include <algorithm>
 
 using namespace std;
 
@@ -100,7 +100,7 @@ class MovieList {
             cout << "Number of movies: " << movieList.size() << endl;
         }
 
-        enum FilterCategory {
+        enum Category {
             Title, Genre, Language, Director, Cast
         };
 
@@ -134,6 +134,36 @@ class MovieList {
                 }
             }
         }
+
+        void Sort(int category, bool acsending) {
+            switch(category) {
+                    case Title:
+                        sort(tempList.begin(), tempList.end(), compareByTitle);
+                        break;
+                    case Genre:
+                        
+                        break;
+                    case Language:
+                        
+                        break;
+                    case Director:
+                        sort(tempList.begin(), tempList.end(), compareByDirector);
+                        break;
+                    case Cast:
+                        
+                        break;
+                    default:
+                        break;
+                }
+        }
+
+        static bool compareByTitle(const Movie &a, const Movie &b) {
+            return a.title < b.title;
+        }
+
+        static bool compareByDirector(const Movie &a, const Movie &b) {
+            return a.director < b.director;
+        }
 };
 
 int main() {
@@ -147,11 +177,18 @@ int main() {
     cout << "LIST: " << endl;
     list.Print();
 
-    list.Filter(1, "Comedy");
+    // list.Filter(1, "Comedy");
+
+    list.Sort(0,0);
 
     cout << endl << "NEW LIST: " << endl;
     list.Print();
 
+
+    list.Sort(3,0);
+
+    cout << endl << "NEW LIST: " << endl;
+    list.Print();
 
     //cout << "\033[2J\033[1;1H";
 
