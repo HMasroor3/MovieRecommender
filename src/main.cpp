@@ -1,5 +1,5 @@
-#include "../header/user.hpp"
-//#include "movie.hpp"
+#include "../header/User.h"
+#include "../header/MovieList.h"
 #include <iostream>
 #include <string>
 using namespace std;
@@ -14,13 +14,15 @@ int main(){
 	
 	cout << "Enter your Username: ";
 	getline(cin, username);
-	User user(username);
+	MovieList movies;
+	User user(username, movies);
+
 	cout << endl;
 	
 	while(selection != 5){
-		cout << "-----------------------------------------" << endl;	
+		cout << "------------------------------------------" << endl;	
 		cout << "  " << user.get_username() << "'s MOVIE RECOMMENDER " << endl;
-		cout << "-----------------------------------------" << endl;
+		cout << "------------------------------------------" << endl;
 		cout << endl;
 		cout << "    1. Filter Movies" << endl;
 		cout << "    2. Get Recommendations" << endl;
@@ -30,6 +32,7 @@ int main(){
 		cout << endl;
 		cout << "Enter a number from above to make a selection: ";
 		cin >> selection;
+		cout << endl;
 		switch(selection){
 			case 1: 
 				while(choice != 'f'){
@@ -38,16 +41,32 @@ int main(){
 			       	cout << "---------------------" << endl;
 					cout << endl;
 					cout << "Choose a Filter: " << endl;
-					cout << "  [a] Genre " << endl;
-					cout << "  [b] Director" << endl;
+					cout << "  [a] Title " << endl;
+					cout << "  [b] Genre" << endl;
 					cout << "  [c] Language" << endl;
-					cout << "  [d] Release Year" << endl;
-					cout << "  [e] Actors " << endl;
+					cout << "  [d] Director" << endl;
+					cout << "  [e] Cast" << endl;
 					cout << "  [f] Back to Main Menu" << endl;
 					cout << endl;
 					cout << "Enter a selection: " << endl;
 					cin >> choice;
 					//user.SortBy(choice);
+					int category;
+					if(choice == 'a') category = Title;
+					else if(choice == 'b') category = Genre;
+					else if(choice == 'c') category = Language;
+					else if(choice == 'd') category = Director;
+					else if(choice == 'e') category = Cast;
+					else break;
+
+					string filter;
+					cout << "Based on filter choice, enter value to filter by: ";
+					cin.ignore();
+					getline(cin, filter);
+					cout << endl;
+					movies.Reset();
+					movies.Filter(category, filter);
+					movies.Print();
 					cout << endl;
 				}
 				break;
@@ -93,24 +112,33 @@ int main(){
 							break;
 				}
 				}
+				choice = 'a';
 				break;
 			case 4:
 				while(choice != 'd'){
-					cout << "---------------------------------------" << endl;
+					cout << "-----------------------------------" << endl;
 					cout << "    " << user.get_username() << "'s WATCHED LIST      " << endl;
-					cout << "---------------------------------------" << endl;
+					cout << "-----------------------------------" << endl;
 					cout << "   [a] View your Watched List" << endl;
 					cout << "   [b] Add Movie to Watched List" << endl;
 					cout << "   [c] Rank Watched Movies by rating" << endl;
 					cout << "   [d] Back to Main Menu " << endl;
 					cout << endl;
-					cout << "Make a selection: " << endl;
+					cout << "Make a selection: ";
 					cin >> choice;
+					cin.ignore();
 					cout << endl;
+					string movieName;
 					switch(choice){
 						case 'a':
+							user.DisplayList(1);
 							break;
 						case 'b':
+							cout << "Enter the name of the Movie you'd like to add: ";
+							cin.ignore();
+							getline(cin, movieName);
+							user.AddMovie(movieName, 1);
+							cout << endl;
 							break;
 						case 'c':
 							break;
@@ -118,6 +146,8 @@ int main(){
 							break;
 				}
 				}
+				choice = 'a';
+				cout << endl;
 					break;
 			case 5:
 				cout << "Thank for using our Movie Recommender! Quitting Program... " << endl;
