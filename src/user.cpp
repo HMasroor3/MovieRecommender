@@ -9,13 +9,17 @@ using namespace std;
 
 // User rates movies they watched on a scale of 1-5
 void User::rateMovie(string movie, int rating) {
+  bool found = false;
+
   for (Movie &m : alreadyWatched) {
     if (m.getTitle() == movie) {
       m.setRating(rating);
+      found = true;
       break;
-    } else {
-      cout << "The mentioned Movie isn't found in your watched list." << endl;
     }
+  }
+  if (!found) {
+    cout << "The mentioned movie isn't found in your watched list." << endl;
   }
 }
 
@@ -24,6 +28,6 @@ void User::rateMovie(string movie, int rating) {
 string User::displayWatchedList() {
   cout << user.get_username() << "'s Watched List: " << endl;
   for (Movie &m : alreadyWatched) {
-    cout << m.getTitle() << " - Rating: " << m.getRating() << endl;
+    cout << m.getTitle() << " - Rating: " << m.getRating() << "/5" << endl;
   }
 }
