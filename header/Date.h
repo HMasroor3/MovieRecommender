@@ -1,11 +1,18 @@
 #ifndef DATE_H
 #define DATE_H
 
-class Date{
-    public:
-        int year;
-        int month;
-        int day;
+#include <string>
+
+using std::string;
+
+struct Date{
+    int year;
+    int month;
+    int day;
+
+    Date();
+    Date(string date);
+    bool operator<(const Date& other) const;
 };
 
 #endif
