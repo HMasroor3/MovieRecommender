@@ -13,6 +13,10 @@ class Movie{
         int voteCount;
         vector<string> cast;
         string director;
+        string getTitle();
+        string getGenre();
+        string setRating(int);
+        string getRating();
 };
 
 #endif
