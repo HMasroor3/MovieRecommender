@@ -2,7 +2,54 @@
 #include <string>
 #include <cstdlib>
 #include <algorithm>
-#include "test.cpp"
+#include <sstream>
+
+using namespace std;
+
+struct Date {
+    int day;
+    int month;
+    int year;
+
+    Date() {
+        day = 0;
+        month = 0;
+        year = 0;
+    }
+
+    Date(string date) {
+        stringstream ss(date);
+        string datePart;
+        
+        getline(ss, datePart, '/');
+        month = stoi(datePart);
+
+        getline(ss, datePart, '/');
+        day = stoi(datePart);
+
+        getline(ss, datePart);
+        year = stoi(datePart);
+    }
+
+    bool operator<(const Date& other) const {
+        if (year != other.year) return year < other.year;
+        if (month != other.month) return month < other.month;
+        return day < other.day;
+    }
+};
+
+struct Movie {
+    int id;
+    string title;
+    string genre;
+    string language;
+    Date releaseDate;
+    int runtime;
+    double rating;
+    int voteCount;
+    string cast;
+    string director;
+};
 
 class MovieSort {
     public:

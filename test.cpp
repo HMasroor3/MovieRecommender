@@ -6,52 +6,52 @@
 #include <cstdlib>
 #include <algorithm>
 
-using namespace std;
+#include "sort.cpp"
 
-struct Date {
-    int day;
-    int month;
-    int year;
+// struct Date {
+//     int day;
+//     int month;
+//     int year;
 
-    Date() {
-        day = 0;
-        month = 0;
-        year = 0;
-    }
+//     Date() {
+//         day = 0;
+//         month = 0;
+//         year = 0;
+//     }
 
-    Date(string date) {
-        stringstream ss(date);
-        string datePart;
+//     Date(string date) {
+//         stringstream ss(date);
+//         string datePart;
         
-        getline(ss, datePart, '/');
-        month = stoi(datePart);
+//         getline(ss, datePart, '/');
+//         month = stoi(datePart);
 
-        getline(ss, datePart, '/');
-        day = stoi(datePart);
+//         getline(ss, datePart, '/');
+//         day = stoi(datePart);
 
-        getline(ss, datePart);
-        year = stoi(datePart);
-    }
+//         getline(ss, datePart);
+//         year = stoi(datePart);
+//     }
 
-    bool operator<(const Date& other) const {
-        if (year != other.year) return year < other.year;
-        if (month != other.month) return month < other.month;
-        return day < other.day;
-    }
-};
+//     bool operator<(const Date& other) const {
+//         if (year != other.year) return year < other.year;
+//         if (month != other.month) return month < other.month;
+//         return day < other.day;
+//     }
+// };
 
-struct Movie {
-    int id;
-    string title;
-    string genre;
-    string language;
-    Date releaseDate;
-    int runtime;
-    double rating;
-    int voteCount;
-    string cast;
-    string director;
-};
+// struct Movie {
+//     int id;
+//     string title;
+//     string genre;
+//     string language;
+//     Date releaseDate;
+//     int runtime;
+//     double rating;
+//     int voteCount;
+//     string cast;
+//     string director;
+// };
 
 class MovieList {
     private:
@@ -170,23 +170,27 @@ class MovieList {
             }
         }
 
-        void Sort(int category, bool acsending) {
-            switch(category) {
-                    case Title:
-                        sort(tempList.begin(), tempList.end(), compareByTitle);
-                        break;
-                    case Genre:
+        // void Sort(int category, bool acsending) {
+        //     switch(category) {
+        //             case Title:
+        //                 sort(tempList.begin(), tempList.end(), compareByTitle);
+        //                 break;
+        //             case Genre:
                         
-                        break;
-                    case Language:
+        //                 break;
+        //             case Language:
                         
-                        break;
-                    case Director:
-                        sort(tempList.begin(), tempList.end(), compareByDirector);
-                        break;
-                    default:
-                        break;
-                }
+        //                 break;
+        //             case Director:
+        //                 sort(tempList.begin(), tempList.end(), compareByDirector);
+        //                 break;
+        //             default:
+        //                 break;
+        //         }
+        // }
+
+        void Sort(MovieSort& sortType) {
+            sortType.Sort(tempList);
         }
 
         static bool compareByTitle(const Movie &a, const Movie &b) {
@@ -212,16 +216,21 @@ int main() {
 
     list.Filter(1, "Drama");
 
-    list.Sort(0,0);
+    cout << endl << "NEW LIST: " << endl;
+    list.Print();
+
+    TitleSort titleSort;
+    list.Sort(titleSort);
 
     cout << endl << "NEW LIST: " << endl;
     list.Print();
 
-
-    list.Sort(3,0);
+    DirectorSort directorSort;
+    list.Sort(directorSort);
 
     cout << endl << "NEW LIST: " << endl;
     list.Print();
+
 
     //cout << "\033[2J\033[1;1H";
 
