@@ -11,6 +11,7 @@
 
 using namespace std;
 
+
 MovieList::MovieList() {
             std::ifstream file("movie_dataset.csv");
             std::string line;
@@ -34,10 +35,7 @@ MovieList::MovieList() {
                 getline(ss, movie.title, ',');
                 getline(ss, movie.genre, ',');
                 getline(ss, movie.language, ',');
-
-                getline(ss, input, ',');
-                if ( input.empty() ) {}
-                else {movie.releaseDate = Date(input);}
+                getline(ss, movie.releaseDate, ',');
 
                 getline(ss, input, ',');
                 if ( input.empty() ) {movie.runtime = 0;}
