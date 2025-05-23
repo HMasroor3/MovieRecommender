@@ -11,6 +11,8 @@ class MovieList{
         void Filter();
         void sort();
         void Reset();
+        vector<Movie> getDatabase();
+        vector<Movie> getTempList();
 };
 
 #endif
