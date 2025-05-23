@@ -67,10 +67,6 @@ void MovieList::Print() {
             }
 }
 
-enum FilterCategory {
-            Title, Genre, Language, Director, Cast
-        };
-
 void MovieList::Filter(int category, string filterInput) {
             int res;
             for (int i = tempList.size() - 1; i >= 0; --i) {    
@@ -101,3 +97,20 @@ void MovieList::Filter(int category, string filterInput) {
                 }
             }
         }
+
+Movie MovieList::search(const string& title) {
+    for (int i = 0; i < movieList.size(); i++) {
+        if (movieList[i].title == title) {
+            return movieList[i];
+        }
+    }
+    Movie m;
+    m.title == "";
+    m.rating == 0.0;
+    m.director == "";
+    return m;
+}
+
+void MovieList::Reset() {
+    tempList = movieList;
+}
