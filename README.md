@@ -14,10 +14,10 @@
 
 
 ### Screen Layouts
-![image](https://github.com/user-attachments/assets/0b0b1308-26e2-44f0-bdd1-503e4f99bc3e)
-
-![image](https://github.com/user-attachments/assets/89ab8979-7193-47fc-8981-cf9686c7ecb3)
-
+![image](https://github.com/user-attachments/assets/6389ad81-72ee-4dc3-a753-21b228c194cd)
+![image](https://github.com/user-attachments/assets/6860e4bf-b6eb-4a09-ab66-11f4cab42fef)
+![image](https://github.com/user-attachments/assets/33ecdd0a-c24c-4579-ae18-135a41613153)
+![image](https://github.com/user-attachments/assets/c739e41c-3d6a-4b51-967d-30be2af42bc9)
 ## Class Diagram
 > ![UML CS100](https://github.com/user-attachments/assets/10f6e5d3-0c45-4e66-9455-ae4cfc0d83c5)
 >
