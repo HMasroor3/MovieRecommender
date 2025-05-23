@@ -8,12 +8,44 @@
 
 using namespace std;
 
+struct Date {
+    int day;
+    int month;
+    int year;
+
+    Date() {
+        day = 0;
+        month = 0;
+        year = 0;
+    }
+
+    Date(string date) {
+        stringstream ss(date);
+        string datePart;
+        
+        getline(ss, datePart, '/');
+        month = stoi(datePart);
+
+        getline(ss, datePart, '/');
+        day = stoi(datePart);
+
+        getline(ss, datePart);
+        year = stoi(datePart);
+    }
+
+    bool operator<(const Date& other) const {
+        if (year != other.year) return year < other.year;
+        if (month != other.month) return month < other.month;
+        return day < other.day;
+    }
+};
+
 struct Movie {
     int id;
     string title;
     string genre;
     string language;
-    string releaseDate;
+    Date releaseDate;
     int runtime;
     double rating;
     int voteCount;
@@ -50,7 +82,10 @@ class MovieList {
                 getline(ss, movie.title, ',');
                 getline(ss, movie.genre, ',');
                 getline(ss, movie.language, ',');
-                getline(ss, movie.releaseDate, ',');
+
+                getline(ss, input, ',');
+                if ( input.empty() ) {}
+                else {movie.releaseDate = Date(input);}
 
                 getline(ss, input, ',');
                 if ( input.empty() ) {movie.runtime = 0;}
@@ -161,7 +196,8 @@ class MovieList {
         static bool compareByDirector(const Movie &a, const Movie &b) {
             return a.director < b.director;
         }
-};
+
+    };
 
 int main() {
     MovieList list;
@@ -174,7 +210,7 @@ int main() {
     cout << "LIST: " << endl;
     list.Print();
 
-    // list.Filter(1, "Comedy");
+    list.Filter(1, "Drama");
 
     list.Sort(0,0);
 
