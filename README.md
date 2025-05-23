@@ -24,26 +24,7 @@
 > In our project, we plan on implementing two classes: User and MovieList, and two structures: Movie and Date. Class User will have five data members and 3 methods. The data members are: two strings: username and password, and three vectors of Movie structure: favorites, alreadyWatched, and watchLater. The three methods are: addMovie to add a movie to one of the movie vectors, removeMovie to remove a movie from one of the movie vectors, and displayList to show all the members in one of the three movie vectors. Username and methods are public, and other data members are private. The MovieList class will have two data members and 5 methods. The two data members are vectors of structure Movie database and tempList. This class will have methods, such as a constructor, Print to display the movieList, Filter to filter the movies, Sort to sort the movies, and Reset to switch back to the initial list of movies. Both data members are private, and methods are public. The structure Movie will consist of 10 members: four strings: title, genre, language and director, three integers for id number, runtime and voteCount, one double for rating, one Date structure for releaseDate and a vector of strings for cast. The Date structure will consist of three integers: year, month and day. All data members of both structures are public. There is a composition association between Date structure and Movie structure, and between Movie structure and movieList class. The association between Movie structure and User class is an aggregation.
  
  > ## Phase III
- > You will need to schedule a check-in for the second scrum meeting with the same reader you had your first scrum meeting with (using Calendly). Your entire team must be present. This meeting will occur on week 8 during lab time.
- 
- > BEFORE the meeting you should do the following:
- > * Update your class diagram from Phase II to include any feedback you received from your TA/grader.
- > * Considering the SOLID design principles, reflect back on your class diagram and think about how you can use the SOLID principles to improve your design. You should then update the README.md file by adding the following:
- >   * A new class diagram incorporating your changes after considering the SOLID principles.
- >   * For each update in your class diagram, you must explain in 3-4 sentences:
- >     * What SOLID principle(s) did you apply?
- >     * How did you apply it? i.e. describe the change.
- >     * How did this change help you write better code?
- > * Perform a new sprint plan like you did in Phase II.
- > * Make sure that your README file (and Project board) are up-to-date reflecting the current status of your project and the most recent class diagram. Previous versions of the README file should still be visible through your commit history.
->  * Each team member should also submit the Peer Evaluation Form on Canvas for phase III. In this form, you need to fill in the names of all team members, the percentage of work contributed by each member for phase III, and a description of their contributions. Remember that each team member should submit the form individually.
- 
-> During the meeting with your reader you will discuss: 
- > * How effective your last sprint was (each member should talk about what they did)
- > * Any tasks that did not get completed last sprint, and how you took them into consideration for this sprint
- > * Any bugs you've identified and created issues for during the sprint. Do you plan on fixing them in the next sprint or are they lower priority?
- > * What tasks you are planning for this next sprint.
-
+ > 
 ## Updated Class Diagram
 ![image](https://github.com/user-attachments/assets/cfc42f12-c592-4855-b448-6c94e4e387fc)
 
