@@ -21,9 +21,9 @@ void User::rateMovie(string movie, int rating) {
 
 // Create a function that displays the users watched list with the ratings the
 // user gave to the movie in that list
-void User::displayWatchedList() {
+string User::displayWatchedList() {
+  cout << user.get_username() << "'s Watched List: " << endl;
   for (Movie &m : alreadyWatched) {
-    cout << m.getTitle() << " : " << m.getRating() << endl;
+    cout << m.getTitle() << " - Rating: " << m.getRating() << endl;
   }
-  return;
 }
