@@ -17,7 +17,7 @@ vector<Movie> User::getRecommendation(string movie) {
 
   // first, find the inputed movie genre
   vector<Movie> recommendations;
-  string targetGenre = " ";
+  string targetGenre = "";
 
   for (Movie &m : movieList.getDatabase()) {
     if (m.getTitle() == movie) {
@@ -36,11 +36,12 @@ vector<Movie> User::getRecommendation(string movie) {
 
   // Third, filter by genre
   movieList.Reset();
-  movieList.Filter(Genre, targetGenre);
+  movieList.Filter("Genre", targetGenre);
 
   // forth, sort by director
-  sort(movieList.getTempList().begin(), movieList.getTempList().end(),
-       [](Movie &a, const Movie &b) { return a.director() < b.director(); });
+  sort(movieList.getTempList().begin(), movieList.getTempList().end(), [](Movie &a, Movie &b) { 
+        return a.director() < b.director(); 
+      });
 
   // fifth, build the recommendations list
   for (Movie &m : movieList.getTempList()) {
