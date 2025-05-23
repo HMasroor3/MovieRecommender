@@ -44,6 +44,9 @@
  > * Any bugs you've identified and created issues for during the sprint. Do you plan on fixing them in the next sprint or are they lower priority?
  > * What tasks you are planning for this next sprint.
 
+## Updated Class Diagram
+![image](https://github.com/user-attachments/assets/cfc42f12-c592-4855-b448-6c94e4e387fc)
+
  
  > ## Final deliverable
  > All group members will give a demo to the reader during lab time. ou should schedule your demo on Calendly with the same reader who took your second scrum meeting. The reader will check the demo and the project GitHub repository and ask a few questions to all the team members. 
