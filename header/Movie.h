@@ -1,8 +1,7 @@
 #ifndef MOVIE_H
 #define MOVIE_H
 
-class Movie{
-    public: 
+struct Movie{
         int id;
         string title;
         string genre;
@@ -11,7 +10,7 @@ class Movie{
         int runtime;
         double rating;
         int voteCount;
-        vector<string> cast;
+        string cast;
         string director;
 };
 
