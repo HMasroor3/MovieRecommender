@@ -27,6 +27,11 @@
  > 
 ## Updated Class Diagram
 ![image](https://github.com/user-attachments/assets/cfc42f12-c592-4855-b448-6c94e4e387fc)
+>
+> One of the SOLID principles that we applied to our UML diagram was the single responsibility principle. We noticed that in our diagram, the MovieLis class was handling multiple responsibilities. Originally, we created the MovieList class to store a movie database, but we also had the class implement filtering, sorting, resetting, and searching functions. This shows a clear violation since it insinuates that the MovieList class had more than one reason to change. So, what we did to fix this violation was to create another class called the MovieManager class. The responsibility of this new class is to handle all of the functions such as sort, filter, reset, and search. This makes sure that MovieList only holds movie data while MovieManager handles the operations. These changes helped us focus on how to make a code that was not only more readable but also modular. So, by performing these changes, we not only have each class focusing on one task/responsibility but it also makes it much more simpler. 
+> 
+> Another SOLID principle that was applied was the open/closed principle. We noticed that in our sort function, we had used a switch statement in the function, which violates the OCP since we would’ve had to change the sort function in the MovieManager class. So, to fix this violation, we made the sort function into an abstract class that inherits from the classes under it based on what sort of movie component is called. By doing this, we ensure that when we add more components to the movie, in the future, we can create and implement a subclass without having to modify the existing code. 
+
 
  
  > ## Final deliverable
