@@ -15,41 +15,41 @@ vector<Movie> User::getRecommendation(string movie) {
   // output should be limited to only a few recommendations We will be hard
   // coding this rather than using map
 
-  // first, find movies genre
+  // first, find the inputed movie genre
   vector<Movie> recommendations;
   string targetGenre = " ";
 
-  MovieList list;
-
-  for (const Movie &m : MovieDatabase.database) {
+  for (Movie &m : movieList.getDatabase()) {
     if (m.getTitle() == movie) {
       targetGenre = m.getGenre();
       break;
     }
   }
 
-  if (targetGenre = " ") {
-    cout << "Movie not found in the database." << endl;
+  if (targetGenre.empty()) {
+    cout << "The movie you have inputted was not found." << endl;
     return recommendations;
   }
 
-  // Second, filter movies by genre
-  for (const Movie &m : MovieDatabase.database) {
-    if (m.getGenre() == targetGenre) {
+  // Second, copy to the templist
+  movieList.getTempList() = movieList.getDatabase();
+
+  // Third, filter by genre
+  movieList.Reset();
+  movieList.Filter(Genre, targetGenre);
+
+  // forth, sort by director
+  sort(movieList.getTempList().begin(), movieList.getTempList().end(),
+       [](Movie &a, const Movie &b) { return a.director() < b.director(); });
+
+  // fifth, build the recommendations list
+  for (Movie &m : movieList.getTempList()) {
+    if (m.getTitle() != movie) {
       recommendations.push_back(m);
-    }
-    if (m.getTitle() != movieTitle) {
-      recommendations.push_back(m);
+      if (recommendations.size() >= 10) {
+        break;
+      }
     }
   }
-
-  // Third, sort by director
-    sort(recommendations.begin(), recommendations.end(), [](const Movie& a, const Movie& b){
-    return a.getDirector() < b.getDirector();
-    });
-
-    //Lastly, limit the recommendations to 4-6
-    if(recommendations.size() > 6){
-    recommendation.resize(6);
-    }
+  return recommendations;
 }
