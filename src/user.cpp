@@ -15,42 +15,41 @@ vector<Movie> User::getRecommendation(string movie) {
   // output should be limited to only a few recommendations We will be hard
   // coding this rather than using map
 
-  // first, find the inputed movie genre
   vector<Movie> recommendations;
-  string targetGenre = "";
 
-  for (Movie &m : movieList.getDatabase()) {
-    if (m.getTitle() == movie) {
-      targetGenre = m.getGenre();
+  // Find the movie 
+  Movie foundMovie;
+  bool found = false;
+  for (const Movie &m : movieList.getMovieList()) {
+    if (m.title == movie) {
+      foundMovie = m;
+      found = true;
       break;
     }
   }
 
-  if (targetGenre.empty()) {
-    cout << "The movie you have inputted was not found." << endl;
-    return recommendations;
+  if (!found) {
+    cout << "Movie not found." << endl;
+    return recommendations;  // empty
   }
 
-  // Second, copy to the templist
-  movieList.getTempList() = movieList.getDatabase();
-
-  // Third, filter by genre
-  movieList.Reset();
-  movieList.Filter("Genre", targetGenre);
-
-  // forth, sort by director
-  sort(movieList.getTempList().begin(), movieList.getTempList().end(), [](Movie &a, Movie &b) { 
-        return a.director() < b.director(); 
-      });
-
-  // fifth, build the recommendations list
-  for (Movie &m : movieList.getTempList()) {
-    if (m.getTitle() != movie) {
+  // Loop through all movies and recommend those with the same genre or cast
+  for (const Movie &m : movieList.getMovieList()) {
+    if (m.title != foundMovie.title && m.genre == foundMovie.genre && m.cast = foundMovie.cast) {
       recommendations.push_back(m);
-      if (recommendations.size() >= 10) {
-        break;
-      }
     }
   }
+
+  // Sort recommendations by director name alphabetically
+  sort(recommendations.begin(), recommendations.end(),
+       [](const Movie &a, const Movie &b) {
+         return a.director < b.director;
+       });
+
+  //lImit recommendations to 10
+  if (recommendations.size() > 10) {
+    recommendations.resize(10);
+  }
+
   return recommendations;
 }
