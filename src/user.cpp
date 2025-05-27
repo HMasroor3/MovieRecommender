@@ -31,3 +31,36 @@ string User::displayWatchedList() {
     cout << m.getTitle() << " - Rating: " << m.getRating() << "/5" << endl;
   }
 }
+
+// Ceate a function that allows the user to sort their watched list by the
+// ratings they left on the movies
+void User::sortByRating() {
+  //check if the watched list if empty
+  if (alreadyWatched.empty()){
+    cout << "Your watched list is empty." << endl;
+    return;
+  }
+
+  sort(alreadyWatched.begin(), alreadyWatched.end(), [](Movie &a, Movie &b) { 
+    return a.getRating() > b.getRating(); 
+  });
+  
+}
+
+// Create a function that allows the user to leave a review for a movie that is
+// in their watched list
+void User::reviewMovie(const string &movie, const string &review){
+  bool found = false;
+  for (Movie &m : alreadyWatched) {
+    if (m.getTitle() == movie) {
+      m.setReview(review);
+      found = true;
+      break;
+    }
+  }
+  if (!found){
+    cout << "The Movie you have inputted wasn't found in your watched list." << endl;
+    return;
+  }
+  cout << "Your review was added successfully!" << endl;
+}
