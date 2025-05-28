@@ -11,15 +11,15 @@ using namespace std;
 void User::RemoveMovie(string name, int typeList) {
 
     switch(typeList) {
-        case 0:
+        case 1:
             auto it = find(favorites.title.begin(), favorites.title.end(), name)
         break;
         
-        case 1:
+        case 2:
 
         break;
 
-        case 2:
+        case 3:
 
         break;
 
