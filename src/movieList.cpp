@@ -98,18 +98,15 @@ void MovieList::Filter(int category, string filterInput) {
             }
         }
 
-Movie MovieList::search(const string& title) {
-    for (int i = 0; i < movieList.size(); i++) {
-        if (movieList[i].title == title) {
-            return movieList[i];
+/*Movie* MovieList::search(const string& title) {
+    for (Movie& movie : movieList) {
+        if (movie.title == title) {
+            return &movie;
         }
     }
-    Movie m;
-    m.title == "";
-    m.rating == 0.0;
-    m.director == "";
-    return m;
+    return nullptr;
 }
+*/
 
 void MovieList::Reset() {
     tempList = movieList;

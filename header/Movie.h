@@ -12,7 +12,7 @@ struct Movie{
         int runtime;
         double rating;
         int voteCount;
-        string cast;
+        vector<string> cast;
         string director;
 };
 

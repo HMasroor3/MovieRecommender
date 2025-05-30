@@ -9,7 +9,6 @@ using namespace std;
 
 class User{
 	private:
-		string password;
 		vector<Movie> alreadyWatched;
 		vector<Movie> watchLater;
 		vector<Movie> favorites;	//user list of favorites
@@ -19,7 +18,7 @@ class User{
 		User(string name, MovieList& list) : username(name), movieList(list) {}
 		string get_username();
 		string username;
-		void AddMovie(string movieName, int listChoice);	//add movie to a list
+		void AddMovie(const string& movieTitle, int listChoice);	//add movie to a list
 		//void RemoveMovie(Movie, int);	//remove movie from a list
 		void DisplayList(int);	//displays a specific list based on integer passed
 };
