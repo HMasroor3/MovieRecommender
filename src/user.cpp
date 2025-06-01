@@ -35,8 +35,22 @@ vector<Movie> User::getRecommendation(string movie) {
 
   // Loop through all movies and recommend those with the same genre or cast
   for (const Movie &m : movieList.getMovieList()) {
-    if (m.title != foundMovie.title && m.genre == foundMovie.genre && m.cast = foundMovie.cast) {
-      recommendations.push_back(m);
+    if (m.title != foundMovie.title) {
+
+      bool sharedGenre = m.genre.find(foundMovie.genre) != string::npos || foundMovie.genre.find(m.genre) != string::npos;
+      bool sharedCast = m.cast.find(foundMovie.cast) != string::npos || foundMovie.cast.find(m.cast) != string::npos;
+      //bool sharedDirector = m.director == foundMovie.director;
+      bool sharedDirector = m.cast.find(foundMovie.director) != string::npos || foundMovie.director.find(m.director) != string::npos;
+
+      // if any of these match the inputted movie, add to recommendations
+      if (sharedGenre || sharedCast) {
+        recommendations.push_back(m);
+      }
+
+      // uncomment if we also want to include similar directors to the recommendations
+      if (sharedDirector){
+        recommendations.push_back(m);
+      }
     }
   }
 
