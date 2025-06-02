@@ -85,8 +85,11 @@ int main(){
 					cout << "Please enter Movie Name to receive tailored";
 					cout << "recommendations just for you:" << endl;
 					
+					cin.ignore();
 					getline(cin, movie);
 					vector<Movie> recs = user.getRecommendations(movie);
+
+					cout << "\n Here are your tailored recommendations: \n";
 					if (recs.empty()) {
           				cout << "No recommendations found." << endl;
         			} else {
