@@ -19,7 +19,7 @@ int main(){
 
 	cout << endl;
 	
-	while(selection != 5){
+	while(selection != 6){
 		cout << "------------------------------------------" << endl;	
 		cout << "  " << user.get_username() << "'s MOVIE RECOMMENDER " << endl;
 		cout << "------------------------------------------" << endl;
@@ -28,10 +28,12 @@ int main(){
 		cout << "    2. Get Recommendations" << endl;
 		cout << "    3. Watch Later List" << endl;
 		cout << "    4. Watched List" << endl;
-		cout << "    5. Quit Program" << endl;
+		cout << "    5. Favorites " << endl;
+		cout << "    6. Quit Program" << endl;
 		cout << endl;
 		cout << "Enter a number from above to make a selection: ";
 		cin >> selection;
+		cin.ignore();
 		cout << endl;
 		switch(selection){
 			case 1: 
@@ -50,6 +52,7 @@ int main(){
 					cout << endl;
 					cout << "Enter a selection: " << endl;
 					cin >> choice;
+					cin.ignore();
 					//user.SortBy(choice);
 					int category;
 					if(choice == 'a') category = Title;
@@ -61,7 +64,6 @@ int main(){
 
 					string filter;
 					cout << "Based on filter choice, enter value to filter by: ";
-					cin.ignore();
 					getline(cin, filter);
 					cout << endl;
 					movies.Reset();
@@ -79,12 +81,12 @@ int main(){
 					cout << endl;
 					cout << "Please enter Movie Name to receive tailored";
 					cout << "recommendations just for you:" << endl;
-					cout << endl;
-					cin.ignore();
+			
 					getline(cin, movie);
 				//	user.getRecommendations(movie);
 					cout << "Enter 1 for more recommendations or 2 to go back to Main Menu" << endl;
 					cin >> selection;
+					cin.ignore();
 				}
 				break;
 			case 3:
@@ -98,13 +100,22 @@ int main(){
 					cout << "   [c] Remove Movie from Watchlist" << endl;
 					cout << "   [d] Back to Main Menu" << endl;
 					cout << endl;
-					cout << "Make a selection: " << endl;
+					cout << "Make a selection: ";
 					cin >> choice;
+					cin.ignore();
 					cout << endl;
+					
+					string movieName;
 					switch(choice){
 						case 'a':
+							user.DisplayList(3);
+							cout << endl;
 							break;
 						case 'b':
+							cout << "Enter the name of the Movie you'd like to add: ";
+							getline(cin, movieName);
+							user.AddMovie(movieName, 3);
+							cout << endl;
 							break;
 						case 'c':
 							break;
@@ -128,14 +139,15 @@ int main(){
 					cin >> choice;
 					cin.ignore();
 					cout << endl;
+					
 					string movieName;
 					switch(choice){
 						case 'a':
 							user.DisplayList(1);
+							cout << endl;
 							break;
 						case 'b':
 							cout << "Enter the name of the Movie you'd like to add: ";
-							cin.ignore();
 							getline(cin, movieName);
 							user.AddMovie(movieName, 1);
 							cout << endl;
@@ -150,6 +162,42 @@ int main(){
 				cout << endl;
 					break;
 			case 5:
+				while(choice != 'd'){
+					cout << "-----------------------------------" << endl;
+					cout << "    " << user.get_username() << "'s FAVORITES      " << endl;
+					cout << "-----------------------------------" << endl;
+					cout << "   [a] View your Favorites" << endl;
+					cout << "   [b] Add Movie to Favorites" << endl;
+					cout << "   [c] Rank Favorite Movies by rating" << endl;
+					cout << "   [d] Back to Main Menu " << endl;
+					cout << endl;
+					cout << "Make a selection: ";
+					cin >> choice;
+					cin.ignore();
+					cout << endl;
+					
+					string movieName;
+					switch(choice){
+						case 'a':
+							user.DisplayList(2);
+							cout << endl;
+							break;
+						case 'b':
+							cout << "Enter the name of the Movie you'd like to add: ";
+							getline(cin, movieName);
+							user.AddMovie(movieName, 2);
+							cout << endl;
+							break;
+						case 'c':
+							break;
+						case 'd':
+							break;
+				}
+				}
+				choice = 'a';
+				cout << endl;
+					break;
+			case 6:
 				cout << "Thank for using our Movie Recommender! Quitting Program... " << endl;
 				break;
 		}
