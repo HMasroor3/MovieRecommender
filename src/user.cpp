@@ -8,12 +8,12 @@
 using namespace std;
 
 // User rates movies they watched on a scale of 1-5
-void User::rateMovie(const string& movie, int rating) {
+void User::rateMovie(const string& movie, double rating) {
   bool found = false;
 
   for (Movie &m : alreadyWatched) {
-    if (m.getTitle() == movie) {
-      m.setRating(rating);
+    if (m.title == movie) {
+      m.rating = rating;
       found = true;
       break;
     }
@@ -28,7 +28,7 @@ void User::rateMovie(const string& movie, int rating) {
 void User::displayWatchedList() {
   cout << username << "'s Watched List with Ratings: " << endl;
   for (const Movie &m : alreadyWatched) {
-    cout << m.getTitle() << " - Rating: " << m.getRating() << "/5" << endl;
+    cout << m.title << " - Rating: " << m.rating << "/5" << endl;
   }
 }
 
@@ -41,8 +41,8 @@ void User::sortByRating() {
     return;
   }
 
-  sort(alreadyWatched.begin(), alreadyWatched.end(), [](Movie &a, Movie &b) { 
-    return a.getRating() > b.getRating(); 
+  sort(alreadyWatched.begin(), alreadyWatched.end(), [](const Movie &a, const Movie &b) { 
+    return a.rating > b.rating; 
   });
   
 }
@@ -52,8 +52,8 @@ void User::sortByRating() {
 void User::reviewMovie(const string &movie, const string &review){
   bool found = false;
   for (Movie &m : alreadyWatched) {
-    if (m.getTitle() == movie) {
-      m.setReview(review);
+    if (m.title == movie) {
+      m.review = review;
       found = true;
       break;
     }
