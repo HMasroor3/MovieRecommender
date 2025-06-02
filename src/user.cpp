@@ -1,5 +1,6 @@
 #include "../header/User.h"
 #include "../header/MovieList.h"
+#include "../header/MovieManager.h"
 #include <iostream>
 #include <string>
 #include <vector>
@@ -12,23 +13,22 @@ string User::get_username(){
 	return username;
 }
 
-void User::AddMovie(const string& movieTitle, int listChoice){
+void User::AddMovie(string& movieName, int listChoice){
 //first find the movie
-    vector<Movie> movieName;
-    for(int i = 0; i < movieList.size(); i++){
-        if(movieList[i].title = movieTitle){
-            movieName = movieList[i];
-        }
+    Movie movieSearch = movieList.search(movieName);
+    if (movieSearch.title == "") {
+        cout << "Movie not in list" << endl;
+        return;
     }
 	switch (listChoice) {
         case 1:
-            alreadyWatched.push_back(movieName);
+            alreadyWatched.push_back(movieSearch);
             break;
         case 2:
-            favorites.push_back(movieName);
+            favorites.push_back(movieSearch);
             break;
         case 3:
-            watchLater.push_back(movieName);
+            watchLater.push_back(movieSearch);
             break;
         default:
             cout << "Invalid list choice." << endl;
@@ -36,21 +36,20 @@ void User::AddMovie(const string& movieTitle, int listChoice){
     }
 }
 
+
 //void User::RemoveMovie(Movie, int){}
 
-void User::DisplayList(int number){
-    vector<Movie> list;
-    if (number == 1) {
-        list = alreadyWatched;
-    } else if (number == 2) {
-        list = favorites;
-    } else if (number == 3) {
-        list = watchLater;
-    } else {
-        cout << "Invalid list.\n";
+void User::DisplayList(int number) {
+    std::vector<Movie>* list;
+    if (number == 1) list = &alreadyWatched;
+    else if (number == 2) list = &favorites;
+    else if (number == 3) list = &watchLater;
+    else {
+        std::cout << "Invalid list.\n";
         return;
     }
-    for (int i = 0; i < list.size(); ++i) {
-        cout << (i + 1) << ". " << list[i].title << " by " << list[i].director << endl;
+
+    for (int i = 0; i < list->size(); ++i) {
+        std::cout << (i + 1) << ". " << list->at(i).title << " by " << list->at(i).director << "\n";
     }
 }

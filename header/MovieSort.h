@@ -1,63 +1,64 @@
+#ifndef MOVIESORT_H
+#define MOVIESORT_H
+
 #include "MovieManager.h"
 #include "Movie.h"
 #include "MovieList.h"
-
+#include <vector>
 #include <string>
 
 class MovieSort {
-	public:
-		void Sort(vector<Movie>);
+public:
+    virtual void Sort(vector<Movie>& list) const = 0;
 };
 
-class TitleSort : class MovieSort {
-	public:
-		void Sort(vector<Movie>&);
-	private:
-		bool compareByTitle(Movie&, Movie&);
+class TitleSort : public MovieSort {
+public:
+    void Sort(vector<Movie>& list) const override;
+private:
+    static bool compareByTitle(const Movie &a, const Movie &b);
 };
 
-class GenreSort : class MovieSort {
-	public:
-		void Sort(vector<Movie>&);
-	private:
-		bool compareByGenre(Movie&, Movie&);
+class GenreSort : public MovieSort {
+public:
+    void Sort(vector<Movie>& list) const override;
+private:
+    static bool compareByGenre(const Movie &a, const Movie &b);
 };
 
-class LanguageSort : class MovieSort {
-	public:
-		void Sort(vector<Movie>&);
-	private:
-		bool compareByLanguage(Move&, Movie&);
+class LanguageSort : public MovieSort {
+public:
+    void Sort(vector<Movie>& list) const override;
+private:
+    static bool compareByLanguage(const Movie &a, const Movie &b);
 };
 
-class ReleaseDateSort : class MovieSort {
-	public:
-		void Sort(vector<Movie>&);
-	private:
-		bool compareByReleaseDate(Movie&, Movie&);
+class ReleaseDateSort : public MovieSort {
+public:
+    void Sort(vector<Movie>& list) const override;
+private:
+    static bool compareByReleaseDate(const Movie &a, const Movie &b);
 };
 
-class RuntimeSort : class MovieSort {
-	public:
-		void Sort(vector<Movie>&);
-	private:
-		bool compareByRuntime(Movie&, Movie&);
+class RuntimeSort : public MovieSort {
+public:
+    void Sort(vector<Movie>& list) const override;
+private:
+    static bool compareByRunTime(const Movie &a, const Movie &b);
 };
 
-class RatingSort : class MovieSort {
-	public:
-		void Sort(vector<Movie>&);
-	private:
-		bool compareByRating(Movie&, Movie&);
+class RatingSort : public MovieSort {
+public:
+    void Sort(vector<Movie>& list) const override;
+private:
+    static bool compareByRating(const Movie &a, const Movie &b);
 };
 
-class DirectorSort : class MovieSort {
-	public:
-		void Sort(vector<Movie>&);
-	private:
-		bool compareByDirector(Movie&, Movie&);
+class DirectorSort : public MovieSort {
+public:
+    void Sort(vector<Movie>& list) const override;
+private:
+    static bool compareByDirector(const Movie &a, const Movie &b);
 };
 
 #endif
-
-		

@@ -1,6 +1,7 @@
 #ifndef MOVIE_H
 #define MOVIE_H
 #include <string>
+#include <vector>
 using namespace std;
 
 struct Movie{
@@ -12,7 +13,7 @@ struct Movie{
         int runtime;
         double rating;
         int voteCount;
-        vector<string> cast;
+        string cast;
         string director;
 };
 

@@ -5,13 +5,16 @@
 #include <string>
 using namespace std;
 
+enum FilterCategory { Title, Genre, Language, Director, Cast };
+
 class MovieList{
     private:
-	enum FilterCategory { Title, Genre, Language, Director, Case };
         vector<Movie> movieList;
         vector<Movie> tempList;
     public:
         MovieList();
+        vector<Movie>& getList();
+        Movie search(const string& title); 
 };
 
 #endif

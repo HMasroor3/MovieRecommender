@@ -1,11 +1,11 @@
+
+#ifndef USER_H
+#define USER_H
 #include "../header/Movie.h"
 #include "../header/MovieList.h"
 #include <string>
 #include <vector>
 using namespace std;
-
-#ifndef USER_H
-#define USER_H
 
 class User{
 	private:
@@ -18,9 +18,9 @@ class User{
 		User(string name, MovieList& list) : username(name), movieList(list) {}
 		string get_username();
 		string username;
-		void AddMovie(const string& movieTitle, int listChoice);	//add movie to a list
+		void AddMovie(string& movieName, int listChoice);	//add movie to a list
 		//void RemoveMovie(Movie, int);	//remove movie from a list
-		void DisplayList(int);	//displays a specific list based on integer passed
+		void DisplayList(int id);	//displays a specific list based on integer passed
 };
 
 #endif
