@@ -1,10 +1,9 @@
 #include "../header/User.h"
 #include "../header/MovieList.h"
+#include "../header/MovieManager.h"
 #include <iostream>
 #include <string>
 using namespace std;
-
-enum { favorites, watchLater, watched };
 
 int main(){
 	string movie;
@@ -15,7 +14,9 @@ int main(){
 	cout << "Enter your Username: ";
 	getline(cin, username);
 	MovieList movies;
+	MovieManager manager(movies);
 	User user(username, movies);
+
 
 	cout << endl;
 	
@@ -66,9 +67,9 @@ int main(){
 					cout << "Based on filter choice, enter value to filter by: ";
 					getline(cin, filter);
 					cout << endl;
-					movies.Reset();
-					movies.Filter(category, filter);
-					movies.Print();
+					manager.Reset();
+					manager.Filter(category, filter);
+					manager.Print();
 					cout << endl;
 				}
 				break;

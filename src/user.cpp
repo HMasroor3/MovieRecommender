@@ -1,5 +1,6 @@
 #include "../header/User.h"
 #include "../header/MovieList.h"
+#include "../header/MovieManager.h"
 #include <iostream>
 #include <string>
 #include <vector>
@@ -12,7 +13,7 @@ string User::get_username(){
 	return username;
 }
 
-void User::AddMovie(string movieName, int listChoice){
+void User::AddMovie(string& movieName, int listChoice){
 //first find the movie
     Movie movieSearch = movieList.search(movieName);
     if (movieSearch.title == "") {
@@ -35,21 +36,20 @@ void User::AddMovie(string movieName, int listChoice){
     }
 }
 
+
 //void User::RemoveMovie(Movie, int){}
 
-void User::DisplayList(int number){
-    vector<Movie> list;
-    if (number == 1) {
-        list = alreadyWatched;
-    } else if (number == 2) {
-        list = favorites;
-    } else if (number == 3) {
-        list = watchLater;
-    } else {
-        cout << "Invalid list.\n";
+void User::DisplayList(int number) {
+    std::vector<Movie>* list;
+    if (number == 1) list = &alreadyWatched;
+    else if (number == 2) list = &favorites;
+    else if (number == 3) list = &watchLater;
+    else {
+        std::cout << "Invalid list.\n";
         return;
     }
-    for (int i = 0; i < list.size(); ++i) {
-        cout << (i + 1) << ". " << list[i].title << " by " << list[i].director << endl;
+
+    for (int i = 0; i < list->size(); ++i) {
+        std::cout << (i + 1) << ". " << list->at(i).title << " by " << list->at(i).director << "\n";
     }
 }
