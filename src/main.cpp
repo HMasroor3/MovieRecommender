@@ -9,6 +9,7 @@ int main(){
 	string movie;
 	string username;
 	int selection = 0;
+	int reSelection = 1;
 	char choice = 'a';
 	
 	cout << "Enter your Username: ";
@@ -74,7 +75,8 @@ int main(){
 				}
 				break;
 			case 2:
-				while(selection != 2){
+				reSelection = 1;
+				while(reSelection != 2){
 					cout << "-------------------------" << endl;
 					cout << "          MOVIE	" << endl;
 					cout << "     RECOMMENDATIONS " << endl;
@@ -82,11 +84,19 @@ int main(){
 					cout << endl;
 					cout << "Please enter Movie Name to receive tailored";
 					cout << "recommendations just for you:" << endl;
-			
+					
 					getline(cin, movie);
-				//	user.getRecommendations(movie);
+					vector<Movie> recs = user.getRecommendations(movie);
+					if (recs.empty()) {
+          				cout << "No recommendations found." << endl;
+        			} else {
+          				for (size_t i = 0; i < recs.size(); i++) {
+            				cout << (i + 1) << ". " << recs[i].title << " by " << recs[i].director << endl;
+         				}
+        			}
+
 					cout << "Enter 1 for more recommendations or 2 to go back to Main Menu" << endl;
-					cin >> selection;
+					cin >> reSelection;
 					cin.ignore();
 				}
 				break;
