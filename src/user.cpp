@@ -39,10 +39,9 @@ vector<Movie> User::getRecommendation(string movie) {
 
       bool sharedGenre = m.genre.find(foundMovie.genre) != string::npos || foundMovie.genre.find(m.genre) != string::npos;
       bool sharedCast = m.cast.find(foundMovie.cast) != string::npos || foundMovie.cast.find(m.cast) != string::npos;
-      //bool sharedDirector = m.director == foundMovie.director;
       bool sharedDirector = m.cast.find(foundMovie.director) != string::npos || foundMovie.director.find(m.director) != string::npos;
 
-      // if any of these match the inputted movie, add to recommendations
+      // Output recommendations that match genre or cast
       if (sharedGenre || sharedCast) {
         recommendations.push_back(m);
       }
