@@ -105,9 +105,7 @@ Movie MovieList::search(const string& title) {
         }
     }
     Movie m;
-    m.title == "";
-    m.rating == 0.0;
-    m.director == "";
+    m.title = "";
     return m;
 }
 

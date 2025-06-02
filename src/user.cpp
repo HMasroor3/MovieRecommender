@@ -14,20 +14,20 @@ string User::get_username(){
 
 void User::AddMovie(string movieName, int listChoice){
 //first find the movie
-    Movie movie = movieList.search(movieName);
-    if (movie.title == "") {
+    Movie movieSearch = movieList.search(movieName);
+    if (movieSearch.title == "") {
         cout << "Movie not in list" << endl;
         return;
     }
 	switch (listChoice) {
         case 1:
-            alreadyWatched.push_back(movie);
+            alreadyWatched.push_back(movieSearch);
             break;
         case 2:
-            favorites.push_back(movie);
+            favorites.push_back(movieSearch);
             break;
         case 3:
-            watchLater.push_back(movie);
+            watchLater.push_back(movieSearch);
             break;
         default:
             cout << "Invalid list choice." << endl;
