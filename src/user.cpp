@@ -8,7 +8,7 @@
 using namespace std;
 
 // User rates movies they watched on a scale of 1-5
-void User::rateMovie(string movie, int rating) {
+void User::rateMovie(const string& movie, int rating) {
   bool found = false;
 
   for (Movie &m : alreadyWatched) {
@@ -25,9 +25,9 @@ void User::rateMovie(string movie, int rating) {
 
 // Create a function that displays the users watched list with the ratings the
 // user gave to the movie in that list
-string User::displayWatchedList() {
-  cout << user.get_username() << "'s Watched List: " << endl;
-  for (Movie &m : alreadyWatched) {
+void User::displayWatchedList() {
+  cout << username << "'s Watched List with Ratings: " << endl;
+  for (const Movie &m : alreadyWatched) {
     cout << m.getTitle() << " - Rating: " << m.getRating() << "/5" << endl;
   }
 }
