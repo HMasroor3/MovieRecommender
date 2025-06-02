@@ -1,6 +1,7 @@
 #ifndef MOVIELIST_H
 #define MOVIELIST_H
 #include "Movie.h"
+#include "FilterCheck.h"
 #include <vector>
 #include <string>
 using namespace std;
@@ -15,6 +16,7 @@ class MovieList{
         MovieList();
         vector<Movie>& getList();
         Movie search(const string& title); 
+        void Filter(const FilterCheck& filterType, string filterInput);
 };
 
 #endif

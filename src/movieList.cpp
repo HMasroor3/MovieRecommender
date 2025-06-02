@@ -76,3 +76,11 @@ Movie MovieList::search(const string& title) {
 vector<Movie>& MovieList::getList() {
     return movieList;
 }
+
+void MovieList::Filter(const FilterCheck& filterType, string filterInput) {
+    for (int i = tempList.size() - 1; i >= 0; --i) {
+        if (!filterType.Check(tempList[i], filterInput)) {
+            tempList.erase(tempList.begin() + i);
+        }
+    }
+}
