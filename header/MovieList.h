@@ -13,7 +13,7 @@ class MovieList{
         vector<Movie> tempList;
     public:
         MovieList();
-        vector<Movie>& getList();
+        vector<Movie>& getMovieList();
         Movie search(const string& title); 
 };
 

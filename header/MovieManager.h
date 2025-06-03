@@ -11,12 +11,12 @@ class MovieManager {
 		MovieList& movieList;
     	vector<Movie> tempList;
 	public:
-		MovieManager(MovieList& m) : movieList(m), tempList(m.getList()) {}
+		MovieManager(MovieList& m) : movieList(m), tempList(m.getMovieList()) {}
 		void Print();
 		void Filter(int category, string filterInput);
 		void Sort();
 		void Reset();
-		void Recommend();
+		vector<Movie> getRecommendation(string movie);
 		vector<Movie> Search(string);
 };
 
