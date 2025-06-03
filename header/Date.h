@@ -13,6 +13,7 @@ struct Date{
     Date();
     Date(string date);
     bool operator<(const Date& other) const;
+    Date& operator=(const std::string& date);
 };
 
 #endif
