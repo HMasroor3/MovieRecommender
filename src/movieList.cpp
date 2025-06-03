@@ -1,7 +1,7 @@
 
 #include "../header/Movie.h"
 #include "../header/MovieList.h"
-
+#include "../header/Date.h"
 #include <iostream>
 #include <fstream>
 #include <sstream>
@@ -61,43 +61,18 @@ MovieList::MovieList() {
             tempList = movieList;
         }
 
-void MovieList::Print() {
-     for(int i = 0; i < tempList.size(); i++) {
-                cout << (i+1) << ". " << tempList[i].title << " by " << tempList[i].director << endl;
-            }
+
+Movie MovieList::search(const string& title) {
+    for (int i = 0; i < movieList.size(); i++) {
+        if (movieList[i].title == title) {
+            return movieList[i];
+        }
+    }
+    Movie m;
+    m.title = "";
+    return m;
 }
 
-enum FilterCategory {
-            Title, Genre, Language, Director, Cast
-        };
-
-void MovieList::Filter(int category, string filterInput) {
-            int res;
-            for (int i = tempList.size() - 1; i >= 0; --i) {    
-                // int res = tempList[i].genre.find(filterInput);
-	            
-                switch(category) {
-                    case Title:
-                        res = tempList[i].title.find(filterInput);
-                        break;
-                    case Genre:
-                        res = tempList[i].genre.find(filterInput);
-                        break;
-                    case Language:
-                        res = tempList[i].language.find(filterInput);
-                        break;
-                    case Director:
-                        res = tempList[i].director.find(filterInput);
-                        break;
-                    case Cast:
-                        res = tempList[i].cast.find(filterInput);
-                        break;
-                    default:
-                        break;
-                }
-                
-                if (res == string::npos) {
-                    tempList.erase(tempList.begin() + i);
-                }
-            }
-        }
+vector<Movie>& MovieList::getList() {
+    return movieList;
+}
