@@ -83,13 +83,15 @@ int main(){
 					cout << "-------------------------" << endl;
 					cout << endl;
 					cout << "Please enter Movie Name to receive tailored";
-					cout << "recommendations just for you:" << endl;
+					cout << " recommendations just for you: ";
 					
-					cin.ignore();
+					//cin.ignore();
 					getline(cin, movie);
-					vector<Movie> recs = user.getRecommendations(movie);
-
-					cout << "\n Here are your tailored recommendations: \n";
+					vector<Movie> recs = manager.getRecommendation(movie);
+					cout << endl;
+					cout << "----------------------------------" << endl;
+					cout << "*** " << user.get_username() << " 's Recommendations *** \n";
+					cout << "----------------------------------" << endl;
 					if (recs.empty()) {
           				cout << "No recommendations found." << endl;
         			} else {
@@ -97,7 +99,7 @@ int main(){
             				cout << (i + 1) << ". " << recs[i].title << " by " << recs[i].director << endl;
          				}
         			}
-
+					cout << endl;
 					cout << "Enter 1 for more recommendations or 2 to go back to Main Menu" << endl;
 					cin >> reSelection;
 					cin.ignore();

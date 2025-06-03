@@ -73,6 +73,6 @@ Movie MovieList::search(const string& title) {
     return m;
 }
 
-vector<Movie>& MovieList::getList() {
+vector<Movie>& MovieList::getMovieList() {
     return movieList;
 }
