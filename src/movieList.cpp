@@ -11,7 +11,6 @@
 
 using namespace std;
 
-
 MovieList::MovieList() {
             std::ifstream file("movie_dataset.csv");
             std::string line;
@@ -60,7 +59,6 @@ MovieList::MovieList() {
 
             tempList = movieList;
         }
-
 
 Movie MovieList::search(const string& title) {
     for (int i = 0; i < movieList.size(); i++) {
