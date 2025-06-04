@@ -117,7 +117,7 @@ void User::RemoveMovie(string name, int typeList) {
 
         default:
           cout << "List type not found." << endl;
-        break;
+        return;
     }
 
     auto& list = *selectedList;
@@ -145,6 +145,7 @@ void User::RemoveMovie(string name, int typeList) {
         cout << "Movie " << name << " was not found in this list." << endl;
     }
 }
+
 
 void User::DisplayList(int number) {
     std::vector<Movie>* list;
