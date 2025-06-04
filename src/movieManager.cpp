@@ -216,6 +216,9 @@ void MovieManager::WatchLaterMenu(User &user){
 				cout << endl;
 				break;
 			case 'c':
+				cout << "Enter the name of the Movie you'd like to remove: ";
+				getline(cin, movieName);
+				user.RemoveMovie(movieName, 3);
 				break;
 			case 'd':
 				break;
@@ -230,7 +233,7 @@ void MovieManager::WatchedMenu(User &user){
 		cout << "-----------------------------------" << endl;
 		cout << "   [a] View your Watched List" << endl;
 		cout << "   [b] Add Movie to Watched List" << endl;
-		cout << "   [c] Rank Watched Movies by rating" << endl;
+		cout << "   [c] Remove Movie rom Watched List" << endl;
 		cout << "   [d] Back to Main Menu " << endl;
 		cout << endl;
 		cout << "Make a selection: ";
@@ -251,6 +254,9 @@ void MovieManager::WatchedMenu(User &user){
 				cout << endl;
 				break;
 			case 'c':
+				cout << "Enter the name of the Movie you'd like to remove: ";
+				getline(cin, movieName);
+				user.RemoveMovie(movieName, 1);
 				break;
 			case 'd':
 				break;
@@ -259,14 +265,15 @@ void MovieManager::WatchedMenu(User &user){
 }
 void MovieManager::FavoritesMenu(User &user){
 	char choice = 'z';
-	while(choice != 'd'){
+	while(choice != 'e'){
 		cout << "-----------------------------------" << endl;
 		cout << "    " << user.get_username() << "'s FAVORITES      " << endl;
 		cout << "-----------------------------------" << endl;
 		cout << "   [a] View your Favorites" << endl;
 		cout << "   [b] Add Movie to Favorites" << endl;
-		cout << "   [c] Rank Favorite Movies by rating" << endl;
-		cout << "   [d] Back to Main Menu " << endl;
+		cout << "   [c] Remove Movie from Favorites" << endl;
+		cout << "   [d] Rank Favorite Movies by rating" << endl;
+		cout << "   [e] Back to Main Menu " << endl;
 		cout << endl;
 		cout << "Make a selection: ";
 		cin >> choice;
@@ -286,8 +293,13 @@ void MovieManager::FavoritesMenu(User &user){
 				cout << endl;
 				break;
 			case 'c':
+				cout << "Enter the name of the Movie you'd like to remove: ";
+				getline(cin, movieName);
+				user.RemoveMovie(movieName, 2);
 				break;
 			case 'd':
+				break;
+			case 'e':
 				break;
 		}
 	}

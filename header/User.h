@@ -18,9 +18,9 @@ class User{
 		User(string name, MovieList& list) : username(name), movieList(list) {}
 		string get_username();
 		string username;
-		void AddMovie(Movie, int);	//add movie to a list
+		void AddMovie(string& movieName, int listChoice);	//add movie to a list
 		void RemoveMovie(string title, int typeList);	//remove movie from a list
-		string DisplayList();	//displays a specific list based on integer passed
+		void DisplayList(int id);	//displays a specific list based on integer passed
 };
 
 #endif
