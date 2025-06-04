@@ -45,3 +45,7 @@ Date& Date::operator=(const std::string& date) {
 
     return *this;
 }
+
+string Date::toString() const {
+    return std::to_string(month) + "/" + std::to_string(day) + "/" + std::to_string(year);
+}
