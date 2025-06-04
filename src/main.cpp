@@ -83,15 +83,13 @@ int main(){
 					cout << "-------------------------" << endl;
 					cout << endl;
 					cout << "Please enter Movie Name to receive tailored";
-					cout << " recommendations just for you: ";
+					cout << "recommendations just for you:" << endl;
 					
-					//cin.ignore();
+					cin.ignore();
 					getline(cin, movie);
-					vector<Movie> recs = manager.getRecommendation(movie);
-					cout << endl;
-					cout << "----------------------------------" << endl;
-					cout << "*** " << user.get_username() << " 's Recommendations *** \n";
-					cout << "----------------------------------" << endl;
+					vector<Movie> recs = user.getRecommendation(movie);
+
+					cout << "\n Here are your tailored recommendations: \n";
 					if (recs.empty()) {
           				cout << "No recommendations found." << endl;
         			} else {
@@ -99,7 +97,7 @@ int main(){
             				cout << (i + 1) << ". " << recs[i].title << " by " << recs[i].director << endl;
          				}
         			}
-					cout << endl;
+
 					cout << "Enter 1 for more recommendations or 2 to go back to Main Menu" << endl;
 					cin >> reSelection;
 					cin.ignore();
@@ -134,6 +132,9 @@ int main(){
 							cout << endl;
 							break;
 						case 'c':
+							cout << "Enter the title of the movie that you want to remove: ";
+							getline(cin, movieName);
+							user.RemoveMovie(movieName, 3);
 							break;
 						case 'd':
 							break;
@@ -148,8 +149,9 @@ int main(){
 					cout << "-----------------------------------" << endl;
 					cout << "   [a] View your Watched List" << endl;
 					cout << "   [b] Add Movie to Watched List" << endl;
-					cout << "   [c] Rank Watched Movies by rating" << endl;
-					cout << "   [d] Back to Main Menu " << endl;
+					cout << "   [c] Remove Movie from Watched List" << endl;
+					cout << "   [d] Rank Watched Movies by rating" << endl;
+					cout << "   [e] Back to Main Menu " << endl;
 					cout << endl;
 					cout << "Make a selection: ";
 					cin >> choice;
@@ -169,8 +171,13 @@ int main(){
 							cout << endl;
 							break;
 						case 'c':
+							cout << "Enter the title of the movie that you want to remove: ";
+							getline(cin, movieName);
+							user.RemoveMovie(movieName, 1);
 							break;
 						case 'd':
+							break;
+						case 'e':
 							break;
 				}
 				}
@@ -184,8 +191,9 @@ int main(){
 					cout << "-----------------------------------" << endl;
 					cout << "   [a] View your Favorites" << endl;
 					cout << "   [b] Add Movie to Favorites" << endl;
-					cout << "   [c] Rank Favorite Movies by rating" << endl;
-					cout << "   [d] Back to Main Menu " << endl;
+					cout << "   [c] Remove Movie from Watched List" << endl;
+					cout << "   [d] Rank Favorite Movies by rating" << endl;
+					cout << "   [e] Back to Main Menu " << endl;
 					cout << endl;
 					cout << "Make a selection: ";
 					cin >> choice;
@@ -205,8 +213,13 @@ int main(){
 							cout << endl;
 							break;
 						case 'c':
+							cout << "Enter the title of the movie that you want to remove: ";
+							getline(cin, movieName);
+							user.RemoveMovie(movieName, 2);
 							break;
 						case 'd':
+							break;
+						case 'e':
 							break;
 				}
 				}
