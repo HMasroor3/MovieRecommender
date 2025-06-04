@@ -29,3 +29,23 @@ bool Date::operator<(const Date& other) const {
     if (month != other.month) return month < other.month;
     return day < other.day;
 }
+
+Date& Date::operator=(const std::string& date) {
+    stringstream ss(date);
+    string datePart;
+        
+    getline(ss, datePart, '/');
+    month = stoi(datePart);
+
+    getline(ss, datePart, '/');
+    day = stoi(datePart);
+
+    getline(ss, datePart);
+    year = stoi(datePart);
+
+    return *this;
+}
+
+string Date::toString() const {
+    return std::to_string(month) + "/" + std::to_string(day) + "/" + std::to_string(year);
+}

@@ -1,4 +1,6 @@
 #include <gtest/gtest.h>
+#include "../header/Movie.h"
+#include "../header/MovieSort.h"
 #include "../header/MovieList.h"
 #include "../header/MovieManager.h"
 #include "../header/User.h"
@@ -28,3 +30,4 @@ TEST(UsernameTests, testUserWithNumbers){
 	User user("Samantha100", movies);
 	EXPECT_EQ(user.get_username(), "Samantha100");
 }
+

@@ -34,7 +34,10 @@ MovieList::MovieList() {
                 getline(ss, movie.title, ',');
                 getline(ss, movie.genre, ',');
                 getline(ss, movie.language, ',');
-                getline(ss, movie.releaseDate, ',');
+                
+                getline(ss, input, ',');
+                if ( input.empty() ) {}
+                else {movie.releaseDate = Date(input);}
 
                 getline(ss, input, ',');
                 if ( input.empty() ) {movie.runtime = 0;}
