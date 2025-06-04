@@ -63,7 +63,6 @@ MovieList::MovieList() {
             tempList = movieList;
         }
 
-
 Movie MovieList::search(const string& title) {
     for (int i = 0; i < movieList.size(); i++) {
         if (movieList[i].title == title) {
