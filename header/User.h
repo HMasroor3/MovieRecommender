@@ -17,10 +17,12 @@ class User{
 	public:
 		User(string name, MovieList& list) : username(name), movieList(list) {}
 		string get_username();
+		vector<Movie> getRecommendation(string movie);
 		string username;
 		void AddMovie(string& movieName, int listChoice);	//add movie to a list
 		void RemoveMovie(string title, int typeList);	//remove movie from a list
 		void DisplayList(int id);	//displays a specific list based on integer passed
+
 };
 
 #endif
