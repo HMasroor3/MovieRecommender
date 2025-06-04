@@ -2,6 +2,9 @@
 #define MOVIEMANAGER_H
 #include "MovieList.h"
 #include "Movie.h"
+#include "User.h"
+#include "MovieSort.h"
+#include "Date.h"
 #include <string>
 #include <vector>
 using namespace std;
@@ -16,6 +19,13 @@ class MovieManager {
 		void Filter(int category, string filterInput);
 		void Sort();
 		void Reset();
+		void MainMenu(User &user, MovieList &movies);
+    	void FilterMenu();
+    	void SortMenu(MovieList &movies);
+    	void RecommendationMenu(User &user);
+    	void WatchLaterMenu(User &user);
+    	void WatchedMenu(User &user);
+    	void FavoritesMenu(User &user);
 		vector<Movie> getRecommendation(string movie);
 		vector<Movie> Search(string);
 };

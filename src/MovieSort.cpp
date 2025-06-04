@@ -45,7 +45,7 @@ void RatingSort::Sort(vector<Movie>& list) const {
 }
 
 bool RatingSort::compareByRating(const Movie &a, const Movie &b) {
-    return a.rating < b.rating;
+    return a.rating > b.rating;
 }
 
 void DirectorSort::Sort(vector<Movie>& list) const {
