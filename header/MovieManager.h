@@ -24,8 +24,8 @@ class MovieManager {
     	void SortMenu(MovieList &movies);
     	void RecommendationMenu(User &user);
     	void WatchLaterMenu(User &user);
-    	void WatchedMenu(User &user);
-    	void FavoritesMenu(User &user);
+    	void WatchedMenu(User &user, MovieList &movies);
+    	void FavoritesMenu(User &user, MovieList &movies);
 		vector<Movie> getRecommendation(string movie);
 		vector<Movie> getTempList() const { return tempList; }
 };

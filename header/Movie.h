@@ -17,6 +17,8 @@ struct Movie{
         Date releaseDate;
         int runtime;
         double rating;
+        string review;
+        double userRating;
         int voteCount;
         string cast;
         string director;
