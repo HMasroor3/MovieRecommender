@@ -3,6 +3,7 @@
 #include <string>
 #include <vector>
 #include <iostream>
+#include <sstream>
 #include <iomanip>
 #include "Date.h"
 using namespace std;
@@ -20,18 +21,22 @@ struct Movie{
         string cast;
         string director;
 
-        void print() {
-        cout << left
-             << setw(50) << this->title
-            // << setw(50) << this->genre
-             << setw(6) << this->language
-            //  << setw(14) << this->releaseDate
-             << setw(8) << this->runtime
-             << setw(8) << this->rating
-             << setw(20) << this->director
-             << endl;
-        cout << right;
-    }
+        string FormattedDetails() {
+            stringstream ss;
+            
+            ss << left 
+            << setw(70) <<  title 
+            << right
+            << setw(50) << genre
+            << setw(6)  << language
+            << setw(12) << releaseDate.toString()
+            << setw(8)  << runtime
+            << setw(8)  << fixed << setprecision(1) << rating
+            << setw(8)  << " " 
+            << director;
+
+            return ss.str();
+        }
 };
 
 #endif
