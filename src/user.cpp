@@ -102,3 +102,6 @@ void User::DisplayList(int number) {
         std::cout << (i + 1) << ". " << list->at(i).title << " by " << list->at(i).director << "\n";
     }
 }
+const vector<Movie>& User::getFavorites() const { return favorites; }
+const vector<Movie>& User::getWatchLater() const { return watchLater; }
+const vector<Movie>& User::getAlreadyWatched() const { return alreadyWatched; }
