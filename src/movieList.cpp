@@ -11,6 +11,11 @@
 
 using namespace std;
 
+MovieList::MovieList(const std::vector<Movie>& movies) {
+    movieList = movies;
+    tempList = movies;
+}
+
 MovieList::MovieList() {
             std::ifstream file("movie_dataset.csv");
             std::string line;
@@ -22,7 +27,7 @@ MovieList::MovieList() {
             getline(file, line);
 
             int i = 0;
-            while(getline(file, line) && i < 100) {
+            while(getline(file, line) && i < 4000) {
                 stringstream ss(line);
                 string input;
                 Movie movie;

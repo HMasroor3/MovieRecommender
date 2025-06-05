@@ -40,7 +40,6 @@ void User::AddMovie(string& movieName, int listChoice){
     }
 }
 
-
 void User::RemoveMovie(string name, int typeList) {
 
     vector<Movie>* selectedList = nullptr;
@@ -97,8 +96,11 @@ void User::DisplayList(int number) {
         std::cout << "Invalid list.\n";
         return;
     }
-
     for (int i = 0; i < list->size(); ++i) {
         std::cout << (i + 1) << ". " << list->at(i).title << " by " << list->at(i).director << "\n";
     }
 }
+
+const vector<Movie>& User::getFavorites() const { return favorites; }
+const vector<Movie>& User::getWatchLater() const { return watchLater; }
+const vector<Movie>& User::getAlreadyWatched() const { return alreadyWatched; }

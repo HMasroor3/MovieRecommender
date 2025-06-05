@@ -21,6 +21,10 @@ class User{
 		void AddMovie(string& movieName, int listChoice);	//add movie to a list
 		void RemoveMovie(string title, int typeList);	//remove movie from a list
 		void DisplayList(int id);	//displays a specific list based on integer passed
+		const vector<Movie>& getFavorites() const;
+		const vector<Movie>& getWatchLater() const;
+		const vector<Movie>& getAlreadyWatched() const;
+
 };
 
 #endif
