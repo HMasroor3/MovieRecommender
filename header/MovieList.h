@@ -13,6 +13,7 @@ class MovieList{
         vector<Movie> tempList;
     public:
         MovieList();
+        MovieList(const std::vector<Movie>& movies);
         vector<Movie>& getMovieList();
         Movie search(const string& title); 
         void Print();

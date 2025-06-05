@@ -86,9 +86,9 @@ void MovieManager::FilterMenu(){
 		getline(cin, filter);
 		cout << endl;
 		
-    		Reset();
+    	Reset();
 		Filter(category, filter);
-		Print();
+		movieList.Print();
 		cout << endl;
   }
 }
@@ -113,42 +113,42 @@ void MovieManager::SortMenu(MovieList &movies){
 						case 'a':{
 							GenreSort genreSort;
 							genreSort.Sort(movies.getMovieList());
-              						Print();
+              				movieList.Print();
 							Reset();
 							break;
             					}	
 						case 'b':{
 							LanguageSort languageSort;
 							languageSort.Sort(movies.getMovieList());
-              						Print();
+              				movieList.Print();
 							Reset();
 							break;
             					}
 						case 'c':{
 							ReleaseDateSort releaseDateSort;
 							releaseDateSort.Sort(movies.getMovieList());
-              						Print();
+              				movieList.Print();
 							Reset();
 							break;
             					}
 						case 'd':{
 							RatingSort ratingSort;
 							ratingSort.Sort(movies.getMovieList());
-             						Print();
+             				movieList.Print();
 							Reset();
 							break;
             					}	
 						case 'e':{
 							RuntimeSort runtimeSort;
 							runtimeSort.Sort(movies.getMovieList());
-              						Print();
+              				movieList.Print();
 							Reset();
 							break;
             					}
 						case 'f':{
 							DirectorSort directorSort;
 							directorSort.Sort(movies.getMovieList());
-              						Print();
+              				movieList.Print();
 							Reset();
 							break;
             						}
