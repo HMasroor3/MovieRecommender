@@ -15,6 +15,7 @@ class MovieList{
         MovieList();
         vector<Movie>& getMovieList();
         Movie search(const string& title); 
+        void Print();
 };
 
 #endif

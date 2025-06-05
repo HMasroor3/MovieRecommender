@@ -77,3 +77,25 @@ Movie MovieList::search(const string& title) {
 vector<Movie>& MovieList::getMovieList() {
     return movieList;
 }
+
+void MovieList::Print() {
+    
+    cout << left 
+            << setw(70) <<  "Title" 
+            << right
+            << setw(50) << "Genre"
+            << setw(6)  << "Lang"
+            << setw(12) << "Release"
+            << setw(8)  << "Runtime"
+            << setw(8)  << fixed << setprecision(1) << "Rating"
+            << setw(8)  << " " 
+            << "Director" << endl;
+    
+    cout << "------------------------------------------------------------"
+         << "------------------------------------------------------------"
+         << "------------------------------------------------------------" << endl;
+    
+    for(int i = 0; i < tempList.size(); i++) {
+        cout << tempList[i].FormattedDetails() << endl;
+    }
+}
