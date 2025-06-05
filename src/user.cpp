@@ -147,7 +147,6 @@ void User::rateMovie(const string &movie, double rating) {
   }
   cout << "Your rating was added successfully!" << endl;
 }
-
 // Create a function that allows the user to leave a review for a movie that is
 // in their watched list
 void User::reviewMovie(const string &movie, const string &review) {
@@ -174,3 +173,7 @@ vector<Movie> &User::getWatchedList() {
 vector<Movie> &User::getFavoritesList(){
   return favorites;
 }
+
+const vector<Movie>& User::getFavorites() const { return favorites; }
+const vector<Movie>& User::getWatchLater() const { return watchLater; }
+const vector<Movie>& User::getAlreadyWatched() const { return alreadyWatched; }

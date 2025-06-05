@@ -24,7 +24,10 @@ class User{
 		vector<Movie>& getWatchedList();
 		vector<Movie>& getFavoritesList();
 		void rateMovie(const string&, double);
-        void reviewMovie(const string&, const string&);
+    void reviewMovie(const string&, const string&);
+		const vector<Movie>& getFavorites() const;
+		const vector<Movie>& getWatchLater() const;
+		const vector<Movie>& getAlreadyWatched() const;
 };
 
 #endif
