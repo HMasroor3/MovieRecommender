@@ -6,6 +6,12 @@
 #include "../header/User.h"
 #include "../header/Date.h"
 
+#include <algorithm>
+#include <iostream>
+#include <sstream>
+
+using namespace std;
+
 
 TEST(MovieListTests, search){
 	MovieList movieList;
@@ -31,3 +37,110 @@ TEST(UsernameTests, testUserWithNumbers){
 	EXPECT_EQ(user.get_username(), "Samantha100");
 }
 
+// Rate movie test case
+TEST(UserTest, RatingMovie) {
+  MovieList movieList;
+  User user("Test", movieList);
+
+  user.AddMovie("Tangled", 1);
+  user.AddMovie("Avatar", 1);
+  user.AddMovie("King Kong", 1);
+  user.AddMovie("Toy Story 3", 1);
+
+  user.rateMovie("Tangled", 5);
+  user.rateMovie("Avatar", 4);
+  user.rateMovie("King Kong", 2);
+  user.rateMovie("Toy Story 3", 3);
+
+  const auto &watched = user.getWatchedList();
+  ASSERT_EQ(watched.size(), 4);
+
+  EXPECT_DOUBLE_EQ(watched[0].userRating, 5);
+  EXPECT_DOUBLE_EQ(watched[1].userRating, 4);
+  EXPECT_DOUBLE_EQ(watched[2].userRating, 2);
+  EXPECT_DOUBLE_EQ(watched[3].userRating, 3);
+}
+
+TEST(UserTest, SortMovieRating) {
+  MovieList movieList;
+  User user("Test", movieList);
+
+  user.AddMovie("Tangled", 1);
+  user.AddMovie("Avatar", 1);
+  user.AddMovie("King Kong", 1);
+  user.AddMovie("Toy Story 3", 1);
+
+  user.rateMovie("Tangled", 5);
+  user.rateMovie("Avatar", 4);
+  user.rateMovie("King Kong", 2);
+  user.rateMovie("Toy Story 3", 3);
+
+  user.DisplayList(1);
+
+  const auto &watched = user.getWatchedList();
+  ASSERT_EQ(watched.size(), 4);
+
+  EXPECT_EQ(watched[0].title, "Tangled");
+  EXPECT_EQ(watched[1].title, "Avatar");
+  EXPECT_EQ(watched[2].title, "Toy Story 3");
+  EXPECT_EQ(watched[3].title, "King Kong");
+}
+
+TEST(UserTest, RatingMovieNotWatched) {
+  MovieList movieList;
+  User user("Test", movieList);
+
+  user.rateMovie("Unkown Movie", 4);
+
+  const auto &watched = user.getWatchedList();
+  ASSERT_EQ(watched.size(), 0);
+}
+
+// Review movie test case
+TEST(UserTest, ReviewingMovie) {
+  MovieList movieList;
+  User user("Test", movieList);
+
+  user.AddMovie("Tangled", 1);
+  user.AddMovie("Avatar", 1);
+  user.AddMovie("King Kong", 1);
+  user.AddMovie("Toy Story 3", 1);
+
+  user.reviewMovie("Tangled", "Beautiful and Interesting.");
+  user.reviewMovie("Avatar", "It was interesting.");
+  user.reviewMovie("King Kong", "Not the best.");
+  user.reviewMovie("Toy Story 3", "Didn't need another sequel.");
+
+  const auto &watched = user.getWatchedList();
+  ASSERT_EQ(watched.size(), 4);
+
+  EXPECT_EQ(watched[0].review, "Beautiful and Interesting.");
+  EXPECT_EQ(watched[1].review, "It was interesting.");
+  EXPECT_EQ(watched[2].review, "Not the best.");
+  EXPECT_EQ(watched[3].review, "Didn't need another sequel.");
+}
+
+TEST(UserTest, UpdateReview) {
+  MovieList movieList;
+  User user("Test", movieList);
+
+  user.AddMovie("Tangled", 1);
+
+  user.reviewMovie("Tangled", "Beautiful and Interesting.");
+  user.reviewMovie("Tangled", "More Amazing the second time.");
+
+  const auto &watched = user.getWatchedList();
+  ASSERT_EQ(watched.size(), 1);
+
+  EXPECT_EQ(watched[0].review, "More Amazing the second time.");
+}
+
+TEST(UserTest, ReviewingUnkownMovie) {
+  MovieList movieList;
+  User user("Test", movieList);
+
+  user.reviewMovie("Unkown Movie", "We don't know the movie");
+
+  const auto &watched = user.getWatchedList();
+  ASSERT_TRUE(watched.empty());
+}
