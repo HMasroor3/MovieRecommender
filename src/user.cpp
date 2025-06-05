@@ -1,69 +1,13 @@
-#include "../header/user.h"
+#include "../header/User.h"
 #include "../header/Movie.h"
 #include "../header/MovieList.h"
-
 #include <iostream>
+
+#include <algorithm>
 #include <string>
+#include <vector>
 
 using namespace std;
-
-// User rates movies they watched on a scale of 1-5
-void User::rateMovie(const string& movie, double rating) {
-  bool found = false;
-
-  for (Movie &m : alreadyWatched) {
-    if (m.title == movie) {
-      m.rating = rating;
-      found = true;
-      break;
-    }
-  }
-  if (!found) {
-    cout << "The mentioned movie isn't found in your watched list." << endl;
-  }
-}
-
-// Create a function that displays the users watched list with the ratings the
-// user gave to the movie in that list
-void User::displayWatchedList() {
-  cout << username << "'s Watched List with Ratings: " << endl;
-  for (const Movie &m : alreadyWatched) {
-    cout << m.title << " - Rating: " << m.rating << "/5" << endl;
-  }
-}
-
-// Ceate a function that allows the user to sort their watched list by the
-// ratings they left on the movies
-void User::sortByRating() {
-  //check if the watched list if empty
-  if (alreadyWatched.empty()){
-    cout << "Your watched list is empty." << endl;
-    return;
-  }
-
-  sort(alreadyWatched.begin(), alreadyWatched.end(), [](const Movie &a, const Movie &b) { 
-    return a.rating > b.rating; 
-  });
-  
-}
-
-// Create a function that allows the user to leave a review for a movie that is
-// in their watched list
-void User::reviewMovie(const string &movie, const string &review){
-  bool found = false;
-  for (Movie &m : alreadyWatched) {
-    if (m.title == movie) {
-      m.review = review;
-      found = true;
-      break;
-    }
-  }
-  if (!found){
-    cout << "The Movie you have inputted wasn't found in your watched list." << endl;
-    return;
-  }
-  cout << "Your review was added successfully!" << endl;
-}
 
 void User::set_username(string user_name){
 	username = user_name;
@@ -73,7 +17,7 @@ string User::get_username(){
 	return username;
 }
 
-void User::AddMovie(string& movieName, int listChoice){
+void User::AddMovie(const string& movieName, int listChoice){
 //first find the movie
     Movie movieSearch = movieList.search(movieName);
     if (movieSearch.title == "") {
@@ -145,16 +89,88 @@ void User::RemoveMovie(string name, int typeList) {
 }
 
 void User::DisplayList(int number) {
-    std::vector<Movie>* list;
-    if (number == 1) list = &alreadyWatched;
-    else if (number == 2) list = &favorites;
-    else if (number == 3) list = &watchLater;
-    else {
-        std::cout << "Invalid list.\n";
-        return;
-    }
+  vector<Movie> *list;
+  if (number == 1) {
+    list = &alreadyWatched;
 
-    for (int i = 0; i < list->size(); ++i) {
-        std::cout << (i + 1) << ". " << list->at(i).title << " by " << list->at(i).director << "\n";
+    // sort the list by rating
+    sort(list->begin(), list->end(), [](const Movie &a, const Movie &b) {
+      return a.userRating > b.userRating;
+    });
+  } else if (number == 2) {
+    list = &favorites;
+  } else if (number == 3) {
+    list = &watchLater;
+  } else {
+    std::cout << "Invalid list.\n";
+    return;
+  }
+
+  cout << username << "'s Watched list:\n";
+
+  if (list->empty()) {
+    cout << "Your watch list is empty. \n";
+  }
+
+  for (int i = 0; i < list->size(); ++i) {
+    const Movie &m = list->at(i);
+    cout << (i + 1) << ". " << list->at(i).title << " by "
+         << list->at(i).director << "\n";
+
+    // display users rating and reviews
+    if (number == 1) {
+      if (m.userRating != 0) {
+        cout << "   Rating: " << m.userRating << "/5" << endl;
+      }
+
+      if (!m.review.empty()) {
+        cout << "   Your Review: " << m.review << endl;
+      }
+      cout << endl;
     }
+  }
+}
+
+// User rates movies they watched on a scale of 1-5
+void User::rateMovie(const string &movie, double rating) {
+  bool found = false;
+
+  for (Movie &m : alreadyWatched) {
+    if (m.title == movie) {
+      m.userRating = rating;
+      found = true;
+      break;
+    }
+  }
+  if (!found) {
+    cout << "The mentioned movie isn't found in your watched list." << endl;
+  }
+  cout << "Your rating was added successfully!" << endl;
+}
+
+// Create a function that allows the user to leave a review for a movie that is
+// in their watched list
+void User::reviewMovie(const string &movie, const string &review) {
+  bool found = false;
+  for (Movie &m : alreadyWatched) {
+    if (m.title == movie) {
+      m.review = review;
+      found = true;
+      break;
+    }
+  }
+  if (!found) {
+    cout << "The Movie you have inputted wasn't found in your watched list."
+         << endl;
+    return;
+  }
+  cout << "Your review was added successfully!" << endl;
+}
+
+vector<Movie> &User::getWatchedList() { 
+  return alreadyWatched; 
+}
+
+vector<Movie> &User::getFavoritesList(){
+  return favorites;
 }

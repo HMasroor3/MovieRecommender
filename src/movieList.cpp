@@ -2,6 +2,7 @@
 #include "../header/Movie.h"
 #include "../header/MovieList.h"
 #include "../header/Date.h"
+#include "../header/MovieSort.h"
 #include <iostream>
 #include <fstream>
 #include <sstream>
@@ -97,5 +98,28 @@ void MovieList::Print() {
     
     for(int i = 0; i < tempList.size(); i++) {
         cout << tempList[i].FormattedDetails() << endl;
+    }
+}
+
+//combine rankedWatchedList and rankedFavoritesList into one function
+void MovieList::rankedList(const string& username, vector<Movie>& movieLists, int listChoice){
+    if(movieLists.empty()){
+        cout << "There are no movies in this list." << endl;
+        return;
+    }
+
+    RatingSort sort;
+    sort.Sort(movieLists);
+
+    if(listChoice == 1){
+        cout << username << "'s Watched List: " << endl;
+    }else if(listChoice == 2){
+        cout << username << "'s Favorites List: " << endl;
+    }
+
+    for(int i=0; i < movieLists.size(); i++){
+        cout << (i + 1) << ". " << movieLists[i].title << " by " << movieLists[i].director << endl;
+        cout << "   Rating: " << movieLists[i].rating << "/10" << endl;
+        cout << endl;
     }
 }

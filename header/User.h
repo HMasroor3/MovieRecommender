@@ -18,9 +18,13 @@ class User{
 		User(string name, MovieList& list) : username(name), movieList(list) {}
 		string get_username();
 		string username;
-		void AddMovie(string& movieName, int listChoice);	//add movie to a list
+		void AddMovie(const string& movieName, int listChoice);	//add movie to a list
 		void RemoveMovie(string title, int typeList);	//remove movie from a list
 		void DisplayList(int id);	//displays a specific list based on integer passed
+		vector<Movie>& getWatchedList();
+		vector<Movie>& getFavoritesList();
+		void rateMovie(const string&, double);
+        void reviewMovie(const string&, const string&);
 };
 
 #endif
