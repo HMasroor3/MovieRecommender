@@ -6,7 +6,15 @@
 using namespace std;
 
 int main() {
-    MovieList list;
+    string username;
+    cout << "Enter your Username: ";
+    getline(cin, username);
 
-    for (i = 0; i > list)
+    MovieList movies;
+    MovieManager manager(movies);
+    User user(username, movies);
+
+    manager.MainMenu(user, movies);
+
+    return 0;
 }
