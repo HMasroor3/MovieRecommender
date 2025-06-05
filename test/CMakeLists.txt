@@ -9,6 +9,7 @@ include_directories(${CMAKE_SOURCE_DIR}/../src)
 ADD_EXECUTABLE(tests
     test.cpp
     sortingTests.cpp
+    dateTests.cpp
     ../src/Date.cpp
     ../src/movieList.cpp
     ../src/movieManager.cpp
