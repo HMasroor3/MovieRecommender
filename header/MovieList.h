@@ -7,11 +7,11 @@
 #include <string>
 using namespace std;
 
-enum FilterCategory { Title, Genre, Language, Director, Cast };
+enum Category { TITLE, GENRE, LANGUAGE, RELEASE_DATE, RUNTIME, RATING, DIRECTOR, CAST };
 
 class MovieList{
     private:
-        vector<Movie> movieList;
+        vector<Movie> masterList;
         vector<Movie> tempList;
     public:
         MovieList();
@@ -21,6 +21,7 @@ class MovieList{
         void Print();
         void Sort(const MovieSort& sortType);
         void Filter(const MovieFilter& filterType, const string& filterInput);
+        void Reset();
         void rankedList(const string&, vector<Movie>&, int);
 };
 

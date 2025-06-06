@@ -12,11 +12,10 @@ class User{
 		vector<Movie> watchLater;
 		vector<Movie> favorites;	//user list of favorites
 		MovieList& movieList;
-		void set_username(string);
+		void setUsername(string);
 	public:
 		User(string name, MovieList& list) : username(name), movieList(list) {}
-		string get_username();
-		vector<Movie> getRecommendation(string movie);
+		string getUsername();
 		string username;
 		void AddMovie(const string& movieName, int listChoice);	//add movie to a list
 		void RemoveMovie(string title, int typeList);	//remove movie from a list
@@ -24,7 +23,7 @@ class User{
 		vector<Movie>& getWatchedList();
 		vector<Movie>& getFavoritesList();
 		void rateMovie(const string&, double);
-    	void reviewMovie(const string&, const string&);
+    void reviewMovie(const string&, const string&);
 		const vector<Movie>& getFavorites() const;
 		const vector<Movie>& getWatchLater() const;
 		const vector<Movie>& getAlreadyWatched() const;
