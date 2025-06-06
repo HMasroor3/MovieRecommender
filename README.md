@@ -17,7 +17,8 @@ Our dataset is based on a kaggle dataset consisting of around 4600 movies, which
 >    We also used unit tests through Google Tests, Continuous Integration through Github Actions and Valgrind Memcheck to ensure our program functions as expected.
 > 
 ### Navigation Diagram
-![User diagram](https://github.com/user-attachments/assets/1468d51e-078b-4d9a-8c01-394f27277894)
+![User diagram (1)](https://github.com/user-attachments/assets/96d528b8-61c2-4e3c-9ddb-36886bd7a561)
+
 
 ### Screen Layouts
 ![image](https://github.com/user-attachments/assets/c3512c08-0396-43ea-a75b-a13049a981ca)
