@@ -78,7 +78,7 @@ Our dataset is based on a kaggle dataset consisting of around 4600 movies, which
         
   # INSTALLATION INSTRUCTIONS
    * Clone the repository by using the following command on either the VsCode or computer CMD:
-      > * How to open terminal:
+      > * How to open a terminal:
       >   * Shortcut: **Ctrl + (backtick)** for windows and **Cmd + (backtick)** for macOS
       >   * Hover your cursor over the view on the very top and then select terminal, from there click on new terminal
       > * Command:
@@ -86,27 +86,28 @@ Our dataset is based on a kaggle dataset consisting of around 4600 movies, which
       >   * Can be found in the green **code<>** tab that hovers close to the *About* on the front page
 
   * Open the folder in VsCode
-   > * Select File -> Open Folder and then choose the directory
-   > * If you haven’t already installed the necessary tools or compilers, VsCode will prompt you to install what is needed once you open one of .cpp files.
+    > * Select File -> Open Folder and then choose the directory
+    > * If you haven’t already installed the necessary tools or compilers, VsCode will prompt you to install what is needed once you open one of .cpp files.
 
 # USAGE INSTRUCTIONS
  * Build the program inVsCode terminal by doing the following:
    >  * Build the program in VsCode terminal by doing the following:
    >    *  cmake .
    >    *  make
- * Run the executable in terminal by calling:
+ * Run the executable in the terminal by calling:
    > * ./bin/main
   * The moment the program runs you will be met with the following:
-![Screenshot 2025-06-05 235010](https://github.com/user-attachments/assets/6223b76a-39fb-46ad-96d7-302c57bdaf3a)
+
+![Screenshot 2025-06-05 235010](https://github.com/user-attachments/assets/bb32f53b-e1d8-4ece-b431-d85985eae73f)
     > Input your desired username
   * Once you type your username you will be shown the following menu:
-![Screenshot 2025-06-05 234903](https://github.com/user-attachments/assets/60d8bc50-dc92-4ffe-87fb-deb6bdd0af81)
-    > From there, type the number associated to each option.
+
+![Screenshot 2025-06-05 234903](https://github.com/user-attachments/assets/5b8d7eb4-a6cf-4a4d-ad04-5055041581c7)
+    > From there, type the number associated with each option.
     > For example: When you type '1' you will be shown:
  ![Screenshot 2025-06-05 235313](https://github.com/user-attachments/assets/4b37d923-f470-48fb-be0d-0307c5a20cbe)
-    >  * Type the letter associated to each filtering option
-
-* So, in this program, you, as the user, will be bale to do many things such as filter and sort your movies, get recommendations based off a movie that you input once prompted, manage your lists, rank and review movies, etc...
+    >  * Type the letter associated with each filtering option
+* So, in this program, you, as the user, will be able to do many things such as filter and sort your movies, get recommendations based off a movie that you input once prompted, manage your lists, rank and review movies, etc...
 
 
  ## Testing
