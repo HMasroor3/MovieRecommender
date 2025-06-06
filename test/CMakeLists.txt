@@ -15,5 +15,6 @@ ADD_EXECUTABLE(tests
     ../src/movieManager.cpp
     ../src/MovieSort.cpp
     ../src/user.cpp
+    ../src/Recommendation.cpp
 )
 target_link_libraries(tests gmock gtest gtest_main)
