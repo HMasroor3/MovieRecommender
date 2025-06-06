@@ -1,23 +1,26 @@
-name : Movie Recommender
+name: Movie Recommender
 
 on:
-        push:
-                branches: [main]
-        pull_request:
-                branches: [main]
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
 
-        jobs:
-                build:
-                        runs-on: ubuntu-latest
-                        steps:
-                        - uses: actions/checkout@v2
-                        - name: Checkout repository
-                          uses: actions/checkout@v4
-                          with:
-                                  submodules: recursive
-                        - name: runTests
-                          run:  |
-                                cmake .
-                                make
-                                ./bin/tests
-                        
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      with:
+        submodules: recursive
+
+    - name: Build project
+      run: |
+        cmake .
+        make
+
+    - name: Run tests
+      run: |
+        ./bin/tests  
