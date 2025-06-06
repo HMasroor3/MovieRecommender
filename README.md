@@ -106,12 +106,12 @@ Our dataset is based on a kaggle dataset consisting of around 4600 movies, which
     
 ![Screenshot 2025-06-05 234903](https://github.com/user-attachments/assets/5b8d7eb4-a6cf-4a4d-ad04-5055041581c7)
 
-   >  * From there, type the number associated with each option.
-   >  * For example: When you type '1' you will be shown:
+    From there, type the number associated with each option.
+    For example: When you type '1' you will be shown:
     
  ![Screenshot 2025-06-05 235313](https://github.com/user-attachments/assets/4b37d923-f470-48fb-be0d-0307c5a20cbe)
  
-   >  * Type the letter associated with each filtering option
+    Type the letter associated with each filtering option
 
 * So, in this program, you, as the user, will be able to do many things such as filter and sort your movies, get recommendations based off a movie that you input once prompted, manage your lists, rank and review movies, etc...
 
