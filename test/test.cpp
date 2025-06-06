@@ -34,13 +34,13 @@ TEST(MovieListTests, searchMovieThatTitleisLong){
 TEST(UsernameTests, testSetUser){
 	MovieList movies;
 	User user("Marina", movies);
-	EXPECT_EQ(user.get_username(), "Marina");
+	EXPECT_EQ(user.getUsername(), "Marina");
 }
 
 TEST(UsernameTests, testUserWithNumbers){
 	MovieList movies;
 	User user("Samantha100", movies);
-	EXPECT_EQ(user.get_username(), "Samantha100");
+	EXPECT_EQ(user.getUsername(), "Samantha100");
 }
 // Rate movie test case
 TEST(UserTest, RatingMovie) {
@@ -178,9 +178,9 @@ TEST(AddMovieTests, AddMovieToWatchedList){
 }
 
 TEST(AddMovieTests, AddMovieThatDoesntExist){
-	MovieList movies;
-	User user("Samantha100", movies);
-	string badMovieName = "Sinners";
+	  MovieList movies;
+	  User user("Samantha100", movies);
+	  string badMovieName = "Sinners";
 
     user.AddMovie(badMovieName, 1);
     user.AddMovie(badMovieName, 2);
@@ -192,9 +192,9 @@ TEST(AddMovieTests, AddMovieThatDoesntExist){
 }
 
 TEST(AddMovieTests, AddMovieWithLongTitle){
-	MovieList movies;
-	User user("Samantha100", movies);
-	string longMovieName = "Pirates of the Caribbean: Dead Man's Chest";
+	  MovieList movies;
+	  User user("Samantha100", movies);
+	  string longMovieName = "Pirates of the Caribbean: Dead Man's Chest";
 
     user.AddMovie(longMovieName, 1);
     user.AddMovie(longMovieName, 2);
@@ -203,24 +203,24 @@ TEST(AddMovieTests, AddMovieWithLongTitle){
     EXPECT_EQ(user.getFavorites().size(), 1);
     EXPECT_EQ(user.getWatchLater().size(), 1);
     EXPECT_EQ(user.getAlreadyWatched().size(), 1);
-	EXPECT_EQ(user.getFavorites()[0].title, "Pirates of the Caribbean: Dead Man's Chest");
-	EXPECT_EQ(user.getWatchLater()[0].title, "Pirates of the Caribbean: Dead Man's Chest");
-	EXPECT_EQ(user.getAlreadyWatched()[0].title, "Pirates of the Caribbean: Dead Man's Chest");
+	  EXPECT_EQ(user.getFavorites()[0].title, "Pirates of the Caribbean: Dead Man's Chest");
+	  EXPECT_EQ(user.getWatchLater()[0].title, "Pirates of the Caribbean: Dead Man's Chest");
+	  EXPECT_EQ(user.getAlreadyWatched()[0].title, "Pirates of the Caribbean: Dead Man's Chest");
 }
 TEST(AddMovieTests, AddMultipleMovies){
-	MovieList movies;
-	User user("Samantha100", movies);
-	string movie1 = "Pirates of the Caribbean: Dead Man's Chest";
-	string movie2 = "Skyfall";
-	string movie3 = "Toy Story 3";
+	  MovieList movies;
+	  User user("Samantha100", movies);
+	  string movie1 = "Pirates of the Caribbean: Dead Man's Chest";
+	  string movie2 = "Skyfall";
+	  string movie3 = "Toy Story 3";
 
     user.AddMovie(movie1, 1);
     user.AddMovie(movie1, 2);
     user.AddMovie(movie1, 3);
-	user.AddMovie(movie2, 1);
+	  user.AddMovie(movie2, 1);
     user.AddMovie(movie2, 2);
     user.AddMovie(movie2, 3);
-	user.AddMovie(movie3, 1);
+	  user.AddMovie(movie3, 1);
     user.AddMovie(movie3, 2);
     user.AddMovie(movie3, 3);
 
@@ -243,3 +243,4 @@ TEST(AddMovieTests, AddMultipleMovies){
 //     EXPECT_EQ(temp[0].title, "Interstellar");
 //     EXPECT_EQ(temp[0].director, "Christopher Nolan");
 // }
+

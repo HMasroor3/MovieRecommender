@@ -12,10 +12,10 @@ class User{
 		vector<Movie> watchLater;
 		vector<Movie> favorites;	//user list of favorites
 		MovieList& movieList;
-		void set_username(string);
+		void setUsername(string);
 	public:
 		User(string name, MovieList& list) : username(name), movieList(list) {}
-		string get_username();
+		string getUsername();
 		string username;
 		void AddMovie(const string& movieName, int listChoice);	//add movie to a list
 		void RemoveMovie(string title, int typeList);	//remove movie from a list

@@ -7,11 +7,11 @@
 
 using namespace std;
 
-void User::set_username(string user_name){
+void User::setUsername(string user_name){
 	username = user_name;
 }
 
-string User::get_username(){
+string User::getUsername(){
 	return username;
 }
 
@@ -73,11 +73,11 @@ void User::RemoveMovie(string name, int typeList) {
             break;
             
             case 2:
-            cout << "Movie " << name << "was removed from Favorites list." << endl;
+            cout << "Movie " << name << " was removed from Favorites list." << endl;
             break;
 
             case 3:
-            cout << "Movie " << name << "was removed from Watch Later list." << endl;
+            cout << "Movie " << name << " was removed from Watch Later list." << endl;
             break;
         }
     }
@@ -103,8 +103,25 @@ void User::DisplayList(int number) {
     std::cout << "Invalid list.\n";
     return;
   }
-
-  cout << username << "'s Watched list:\n";
+  if(number == 1){
+    cout << " - - - - - - - - - - - - - - - - -  - - - " << endl;
+    string title = username + "'s Watched List:";
+	  int space = (42 - title.length()) / 2;
+    cout << string(space, ' ') << title << endl;
+    cout << " - - - - - - - - - - - - - - - - -  - - - " << endl;
+  }else if(number == 2){
+    cout << " - - - - - - - - - - - - - - - - -  - - - " << endl;
+    string title = username + "'s Favorites List:";
+	  int space = (42 - title.length()) / 2;
+    cout << string(space, ' ') << title << endl;
+    cout << " - - - - - - - - - - - - - - - - -  - - - " << endl;
+  }else if(number == 3){
+    cout << " - - - - - - - - - - - - - - - - -  - - - " << endl;
+    string title = username + "'s Watch Later List:";
+	  int space = (42 - title.length()) / 2;
+    cout << string(space, ' ') << title << endl;
+    cout << " - - - - - - - - - - - - - - - - -  - - - " << endl;
+  }
 
   if (list->empty()) {
     cout << "Your watch list is empty. \n";

@@ -19,13 +19,13 @@ Our dataset is based on a kaggle dataset consisting of around 4600 movies, which
 ### Navigation Diagram
 ![User diagram](https://github.com/user-attachments/assets/1468d51e-078b-4d9a-8c01-394f27277894)
 
-
-
 ### Screen Layouts
-![image](https://github.com/user-attachments/assets/6389ad81-72ee-4dc3-a753-21b228c194cd)
-![image](https://github.com/user-attachments/assets/6860e4bf-b6eb-4a09-ab66-11f4cab42fef)
-![image](https://github.com/user-attachments/assets/33ecdd0a-c24c-4579-ae18-135a41613153)
-![image](https://github.com/user-attachments/assets/c739e41c-3d6a-4b51-967d-30be2af42bc9)
+![image](https://github.com/user-attachments/assets/c3512c08-0396-43ea-a75b-a13049a981ca)
+![image](https://github.com/user-attachments/assets/9986a145-583b-473a-b971-6eee4030a556)
+![image](https://github.com/user-attachments/assets/7bddcd14-577a-43d7-a6e9-dcf63a120605)
+![image](https://github.com/user-attachments/assets/6ea239f8-f561-43b8-a602-d9e85913b41d)
+![image](https://github.com/user-attachments/assets/204dfec7-f49b-454a-a88e-f9a3a58cdd23)
+
 ## Class Diagram
 > ![UML CS100](https://github.com/user-attachments/assets/10f6e5d3-0c45-4e66-9455-ae4cfc0d83c5)
 >
@@ -52,7 +52,14 @@ Our dataset is based on a kaggle dataset consisting of around 4600 movies, which
 >  * Each team member should also submit the Peer Evaluation Form on Canvas for this final phase. In this form, you need to fill in the names of all team members, the percentage of work contributed by each member for the final phase, and a description of their contributions. Remember that each team member should submit the form individually.
  
  ## Screenshots
- > Screenshots of the input/output after running your application
+![image](https://github.com/user-attachments/assets/ec0e3586-5e31-4343-aa75-a2c5e319f816)
+![image](https://github.com/user-attachments/assets/3a9f412f-4fc8-49a8-a94a-459eb815dd3a)
+![image](https://github.com/user-attachments/assets/101822f2-1289-4189-93bc-b4e9e8024692)
+![image](https://github.com/user-attachments/assets/cf729f1a-2112-49c7-a740-872585388c3a)
+![image](https://github.com/user-attachments/assets/6189790a-fb0c-4371-b06a-1f0d675f1d04)
+![image](https://github.com/user-attachments/assets/3d2cfb9a-6b38-4d36-b07e-7bc415a5ec3c)
+![image](https://github.com/user-attachments/assets/8648c332-9948-4aa9-a910-c87404bdfb7b)
+![image](https://github.com/user-attachments/assets/00189032-f852-4a46-88fe-0d93b89e7412)
  ## Installation/Usage
  > Instructions on installing and running your application
  ## Testing
