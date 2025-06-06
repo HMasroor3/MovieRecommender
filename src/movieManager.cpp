@@ -6,9 +6,11 @@ using namespace std;
 
 void MovieManager::MainMenu(User &user, MovieList &movies){
     int selection = 0;
+	string title = user.getUsername() + "'s MOVIE RECOMMENDER";
+	int space = (42 - title.length()) / 2;
     while (selection != 7) {
         cout << "------------------------------------------" << endl;
-        cout << "  " << user.get_username() << "'s MOVIE RECOMMENDER " << endl;
+        cout << string(space, ' ') << title << endl;
         cout << "------------------------------------------" << endl;
         cout << "    1. Filter Movies" << endl;
         cout << "    2. Sort Movies" << endl;
@@ -66,7 +68,7 @@ void MovieManager::FilterMenu(){
 		cout << "  [e] Cast" << endl;
 		cout << "  [f] Back to Main Menu" << endl;
 		cout << endl;
-		cout << "Enter a selection: " << endl;
+		cout << "Enter a selection: ";
 		cin >> choice;
 		cin.ignore();
 					//user.SortBy(choice);
@@ -87,7 +89,7 @@ void MovieManager::FilterMenu(){
 		getline(cin, filter);
 		cout << endl;
 		
-    	Reset();
+    		Reset();
 		Filter(category, filter);
 		movieList.Print();
 		cout << endl;
@@ -98,7 +100,7 @@ void MovieManager::SortMenu(MovieList &movies){
         char sortSelection = 'z';
 				while(sortSelection != 'g'){
 					cout << "---------------------------" << endl;
-					cout << "	    SORT MOVIES BY      " << endl;
+					cout << "      SORT MOVIES BY      " << endl;
 					cout << "---------------------------" << endl;
 					cout << "   [a] Genre " << endl;
 					cout << "   [b] Language" << endl;
@@ -160,6 +162,8 @@ void MovieManager::SortMenu(MovieList &movies){
 void MovieManager::RecommendationMenu(User &user){
         int reSelection = 1;
         string movie;
+		string title = user.getUsername() + "'s Recommendations ***";
+	    int space = (38 - title.length()) / 2;
 	while(reSelection != 2){
 		cout << "-----------------------------------------" << endl;
 		cout << "          MOVIE RECOMMENDATIONS " << endl;
@@ -173,9 +177,9 @@ void MovieManager::RecommendationMenu(User &user){
 		Recommendation rec(movieList);
 		vector<Movie> recs = rec.getRecommendation(movie);
 		cout << endl;
-		cout << "----------------------------------" << endl;
-		cout << "*** " << user.get_username() << " 's Recommendations *** \n";
-		cout << "----------------------------------" << endl;
+		cout << "------------------------------------------" << endl;
+		cout << string(space, ' ') << "*** " << title << endl;
+		cout << "------------------------------------------" << endl;
 		if (recs.empty()) {
           		cout << "No recommendations found." << endl;
         	} else {
@@ -184,17 +188,19 @@ void MovieManager::RecommendationMenu(User &user){
          		}
         	}
 		cout << endl;
-		cout << "Enter 1 for more recommendations or 2 to go back to Main Menu" << endl;
+		cout << "Enter 1 for more recommendations or 2 to go back to Main Menu: ";
 		cin >> reSelection;
 		cin.ignore();
 	}
 }
 void MovieManager::WatchLaterMenu(User &user){
         char choice = 'z';
+		string title = user.getUsername() + "'s WATCH LATER LIST";
+	    int space = (42 - title.length()) / 2;
         while(choice != 'd'){
-		cout << "--------------------------------------" << endl;
-		cout << "   " << user.get_username() << "'s WATCHLIST      " << endl;
-		cout << "--------------------------------------" << endl;
+		cout << "------------------------------------------" << endl;
+		cout << string(space, ' ') << title << endl;
+		cout << "------------------------------------------" << endl;
 		cout << endl;
 		cout << "   [a] View Watchlist" << endl;
 		cout << "   [b] Add Movie to Watchlist" << endl;
@@ -229,10 +235,12 @@ void MovieManager::WatchLaterMenu(User &user){
 }
 void MovieManager::WatchedMenu(User &user, MovieList &movies){
       char choice = 'z';
+	  string title = user.getUsername() + "'s WATCHED LIST";
+	    int space = (42 - title.length()) / 2;
       while(choice != 'e'){
-		cout << "-----------------------------------" << endl;
-		cout << "    " << user.get_username() << "'s WATCHED LIST      " << endl;
-		cout << "-----------------------------------" << endl;
+		cout << "------------------------------------------" << endl;
+		cout << string(space, ' ') << title << endl;
+		cout << "------------------------------------------" << endl;
 		cout << "   [a] View your Watched List" << endl;
 		cout << "   [b] Add Movie to Watched List" << endl;
 		cout << "   [c] Remove Movie from Watched List" << endl;
@@ -259,21 +267,21 @@ void MovieManager::WatchedMenu(User &user, MovieList &movies){
 				cout << endl;
 
 				//add rating to the movie
-              	cout << "Please enter the rating you would like to give the movie(1-5): ";
-                double rating;
-                cin >> rating;
-                user.rateMovie(movieName, rating);
-                cout << endl;
+              			cout << "Please enter the rating you would like to give the movie(1-5): ";
+                		double rating;
+                		cin >> rating;
+                		user.rateMovie(movieName, rating);
+                		cout << endl;
 
-                //add review to the movie
-                cout << "Please enter the review you would like to give the movie: ";
-                cin.ignore();
-                getline(cin, review);
-                user.reviewMovie(movieName, review);
-                cout << endl;
+                		//add review to the movie
+                		cout << "Please enter the review you would like to give the movie: ";
+                		cin.ignore();
+                		getline(cin, review);
+                		user.reviewMovie(movieName, review);
+                		cout << endl;
 
-                cout << "Movie added to your watched list successfully!";
-                cout << endl;
+                		cout << "Movie added to your watched list successfully!";
+                		cout << endl;
 
 				cout << endl;
 				break;
@@ -283,19 +291,24 @@ void MovieManager::WatchedMenu(User &user, MovieList &movies){
 				user.RemoveMovie(movieName, 1);
 				break;
 			case 'd':
-				movies.rankedList(user.get_username(), user.getWatchedList(), 1);
+				movies.rankedList(user.getUsername(), user.getWatchedList(), 1);
 				break;
 			case 'e':
+				break;
+			default:
+				cout << "Invalid Entry, Please Try Again" << endl;
 				break;
 		}
   }
 }
 void MovieManager::FavoritesMenu(User &user, MovieList &movies){
 	char choice = 'z';
+	string title = user.getUsername() + "'s FAVORITES";
+    int space = (42 - title.length()) / 2;
 	while(choice != 'e'){
-		cout << "-----------------------------------" << endl;
-		cout << "    " << user.get_username() << "'s FAVORITES      " << endl;
-		cout << "-----------------------------------" << endl;
+		cout << "------------------------------------------" << endl;
+		cout << string(space, ' ') << title << endl;
+		cout << "------------------------------------------" << endl;
 		cout << "   [a] View your Favorites" << endl;
 		cout << "   [b] Add Movie to Favorites" << endl;
 		cout << "   [c] Remove Movie from Favorites" << endl;
@@ -325,9 +338,12 @@ void MovieManager::FavoritesMenu(User &user, MovieList &movies){
 				user.RemoveMovie(movieName, 2);
 				break;
 			case 'd':
-				movies.rankedList(user.get_username(), user.getFavoritesList(), 2);
+				movies.rankedList(user.getUsername(), user.getFavoritesList(), 2);
 				break;
 			case 'e':
+				break;
+			default:
+				cout << "Invalid Entry, Please Try Again" << endl;
 				break;
 		}
 	}
