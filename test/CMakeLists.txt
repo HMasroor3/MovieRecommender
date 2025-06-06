@@ -10,10 +10,13 @@ ADD_EXECUTABLE(tests
     test.cpp
     sortingTests.cpp
     dateTests.cpp
+    filterTests.cpp
     ../src/Date.cpp
     ../src/movieList.cpp
     ../src/movieManager.cpp
+    ../src/MovieFilter.cpp
     ../src/MovieSort.cpp
     ../src/user.cpp
+    ../src/Recommendation.cpp
 )
 target_link_libraries(tests gmock gtest gtest_main)

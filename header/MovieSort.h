@@ -1,9 +1,7 @@
 #ifndef MOVIESORT_H
 #define MOVIESORT_H
 
-#include "MovieManager.h"
 #include "Movie.h"
-#include "MovieList.h"
 #include <vector>
 #include <string>
 

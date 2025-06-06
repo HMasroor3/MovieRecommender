@@ -1,10 +1,7 @@
 #ifndef MOVIEMANAGER_H
 #define MOVIEMANAGER_H
 #include "MovieList.h"
-#include "Movie.h"
 #include "User.h"
-#include "MovieSort.h"
-#include "Date.h"
 #include <string>
 #include <vector>
 using namespace std;
@@ -26,7 +23,6 @@ class MovieManager {
     	void WatchLaterMenu(User &user);
     	void WatchedMenu(User &user, MovieList &movies);
     	void FavoritesMenu(User &user, MovieList &movies);
-		vector<Movie> getRecommendation(string movie);
 		vector<Movie> getTempList() const { return tempList; }
 };
 

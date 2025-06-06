@@ -1,13 +1,21 @@
  # Movie Recommender
- 
- > Authors: [Hooman Masroor](https://github.com/HMasroor3), [Marina Wild](https://github.com/marinawild), [Arsenii Vasilev](https://github.com/arsushin), [Samantha Placito Melendrez](https://github.com/splacito12)
+ [![Movie Recommender](https://github.com/cs100/final-project-sec21-group1/actions/workflows/main.yml/badge.svg)](https://github.com/cs100/final-project-sec21-group1/actions/workflows/main.yml)
+> Authors: [Hooman Masroor](https://github.com/HMasroor3), [Marina Wild](https://github.com/marinawild), [Arsenii Vasilev](https://github.com/arsushin), [Samantha Placito Melendrez](https://github.com/splacito12)
 
 ## Project Description
->    This project gives us the opportunity to apply some of the more complex data structures that we learned about, such as graphs, and there is a clear need for object oriented programming in this project. Classes are a crucial component of object-oriented programming and being able to apply our knowledge from previous cs courses to build a functional program is very interesting and fulfilling, and will even provide us with skills that can be applicable to future internships/jobs. Furthermore, we will also need to use databases for our project, which will be fun to learn about.
->    We are planning on using C++ to implement the project. We also would need to find a movie dataset that contains attributes about the movie, such as genre, main actor, director, release year, language, etc. We will most likely use the Standard Template Library for data structures like maps and vectors and we also found a dataset on kaggle.com of 4,800 movies with titles, genres, actors, dates, languages, etc. 
->    The user will be interacting with this application through the command line. The user has two main ways of input for this project. One is applying a series of "filters" that will make the program output a list of movies that best match the filters. Second is an input of a movie name, and the program returning a list of related movies that the user might like.
->    Some features of our program are a filter system based on different categories, like genre, director, etc. Recommending related movies based on an input movie name. A "watch later" list, where the user can add all the movies they want to watch in the future. Because we want a feature for a watch list, we may want to add features like user profiles and a watch history, if time permits. We want to incorporate a "plan to watch" and an "already watched list", as well as the ability to store ratings for movies that were already watched.
->    
+>   This project gave our team the opportunity to apply key concepts from our computer science coursework, including object-oriented programming, data structures, file I/O, unit tests and continuous integration. We implemented the project in c++, using a class-based design to organize program functionality into components like Movie, User, MovieManager, and MovieList.
+>
+> Our application runs through the command line interface and allows users to interact with a movie dataset using three main approaches:
+- Filtering: Users can apply filters such as genre, language, release year, and director to view matching movies.
+- Recommendations: Users can input the name of a movie they like, and the system returns a list of similar or related movies.
+- Sorting: User can choose to sort the movie set by features like ratings, date, genre, director, etc.
+>Additional features:
+- A Watch Later list, for saving movies to view in the future
+- A Watched List, where the user can add ratings and reviews to watched movies.
+- A Favorites List, where they can add their top movies and also rate and review them
+Our dataset is based on a kaggle dataset consisting of around 4600 movies, which includes attributes such as title, genre, actors, director, release year, and language.
+>    We also used unit tests through Google Tests, Continuous Integration through Github Actions and Valgrind Memcheck to ensure our program functions as expected.
+> 
 ### Navigation Diagram
 ![User diagram](https://github.com/user-attachments/assets/1468d51e-078b-4d9a-8c01-394f27277894)
 
@@ -26,7 +34,8 @@
  > ## Phase III
  > 
 ## Updated Class Diagram
-![image](https://github.com/user-attachments/assets/cfc42f12-c592-4855-b448-6c94e4e387fc)
+![image](https://github.com/user-attachments/assets/3dda0c48-7522-47c3-a238-986b79a218ed)
+
 >
 > One of the SOLID principles that we applied to our UML diagram was the single responsibility principle. We noticed that in our diagram, the MovieLis class was handling multiple responsibilities. Originally, we created the MovieList class to store a movie database, but we also had the class implement filtering, sorting, resetting, and searching functions. This shows a clear violation since it insinuates that the MovieList class had more than one reason to change. So, what we did to fix this violation was to create another class called the MovieManager class. The responsibility of this new class is to handle all of the functions such as sort, filter, reset, and search. This makes sure that MovieList only holds movie data while MovieManager handles the operations. These changes helped us focus on how to make a code that was not only more readable but also modular. So, by performing these changes, we not only have each class focusing on one task/responsibility but it also makes it much more simpler. 
 > 
@@ -47,5 +56,5 @@
  ## Installation/Usage
  > Instructions on installing and running your application
  ## Testing
- > How was your project tested/validated? If you used CI, you should have a "build passing" badge in this README.
+ > Our project was tested and validated using unit tests and continuous integration, which includes a passing status badge at the top of the READ.me file. We wrote the unit tests using Google Tests and through this we were able to verify the functionaity of our program. We used the tests to determine whether our program was providing us with expected results. We set up continuous integration through Github Actions and through this we were able to automate the build and determine whether our program is passing everytime we merge a pull request to main or pull from main. Lastly, we used Valgrind memcheck to determine whether or not we had any memory leaks or other memory access related issues and we ultimately found that there were none.
  
