@@ -1,6 +1,6 @@
  # Movie Recommender
- 
- > Authors: [Hooman Masroor](https://github.com/HMasroor3), [Marina Wild](https://github.com/marinawild), [Arsenii Vasilev](https://github.com/arsushin), [Samantha Placito Melendrez](https://github.com/splacito12)
+ [![Movie Recommender](https://github.com/cs100/final-project-sec21-group1/actions/workflows/main.yml/badge.svg)](https://github.com/cs100/final-project-sec21-group1/actions/workflows/main.yml)
+> Authors: [Hooman Masroor](https://github.com/HMasroor3), [Marina Wild](https://github.com/marinawild), [Arsenii Vasilev](https://github.com/arsushin), [Samantha Placito Melendrez](https://github.com/splacito12)
 
 ## Project Description
 >    This project gives us the opportunity to apply some of the more complex data structures that we learned about, such as graphs, and there is a clear need for object oriented programming in this project. Classes are a crucial component of object-oriented programming and being able to apply our knowledge from previous cs courses to build a functional program is very interesting and fulfilling, and will even provide us with skills that can be applicable to future internships/jobs. Furthermore, we will also need to use databases for our project, which will be fun to learn about.
