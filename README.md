@@ -19,13 +19,13 @@ Our dataset is based on a kaggle dataset consisting of around 4600 movies, which
 ### Navigation Diagram
 ![User diagram](https://github.com/user-attachments/assets/1468d51e-078b-4d9a-8c01-394f27277894)
 
-
-
 ### Screen Layouts
-![image](https://github.com/user-attachments/assets/6389ad81-72ee-4dc3-a753-21b228c194cd)
-![image](https://github.com/user-attachments/assets/6860e4bf-b6eb-4a09-ab66-11f4cab42fef)
-![image](https://github.com/user-attachments/assets/33ecdd0a-c24c-4579-ae18-135a41613153)
-![image](https://github.com/user-attachments/assets/c739e41c-3d6a-4b51-967d-30be2af42bc9)
+![image](https://github.com/user-attachments/assets/c3512c08-0396-43ea-a75b-a13049a981ca)
+![image](https://github.com/user-attachments/assets/9986a145-583b-473a-b971-6eee4030a556)
+![image](https://github.com/user-attachments/assets/7bddcd14-577a-43d7-a6e9-dcf63a120605)
+![image](https://github.com/user-attachments/assets/6ea239f8-f561-43b8-a602-d9e85913b41d)
+![image](https://github.com/user-attachments/assets/204dfec7-f49b-454a-a88e-f9a3a58cdd23)
+
 ## Class Diagram
 > ![UML CS100](https://github.com/user-attachments/assets/10f6e5d3-0c45-4e66-9455-ae4cfc0d83c5)
 >
