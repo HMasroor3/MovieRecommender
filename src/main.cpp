@@ -4,23 +4,13 @@
 using namespace std;
 
 int main() {
-    // string username;
-    // cout << "Enter your Username: ";
-    // getline(cin, username);
-
-    // MovieList movies;
-    // MovieManager manager(movies);
-    // User user(username, movies);
-
-    // manager.MainMenu(user, movies);
+    string username;
+    cout << "Enter your Username: ";
+    getline(cin, username);
 
     MovieList movies;
+    MovieManager manager(movies);
+    User user(username, movies);
 
-    movies.Print();
-
-    movies.Filter(TitleFilter(), "Spider");
-
-    movies.Print();
-
-    return 0;
+    manager.MainMenu(user, movies);
 }

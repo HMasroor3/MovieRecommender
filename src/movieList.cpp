@@ -25,7 +25,7 @@ MovieList::MovieList() {
             getline(file, line);
 
             int i = 0;
-            while(getline(file, line) && i < 100) {
+            while(getline(file, line) && i < 4600) {
                 stringstream ss(line);
                 string input;
                 Movie movie;
