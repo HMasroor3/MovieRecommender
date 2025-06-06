@@ -13,6 +13,7 @@ ADD_EXECUTABLE(tests
     ../src/Date.cpp
     ../src/movieList.cpp
     ../src/movieManager.cpp
+    ../src/MovieFilter.cpp
     ../src/MovieSort.cpp
     ../src/user.cpp
 )

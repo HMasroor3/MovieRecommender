@@ -18,14 +18,9 @@ int main() {
 
     movies.Print();
 
-    movies.Sort(GenreSort());
+    movies.Filter(TitleFilter(), "Spider");
 
     movies.Print();
-
-    movies.Sort(ReleaseDateSort());
-
-    movies.Print();
-
 
     return 0;
 }

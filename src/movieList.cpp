@@ -129,3 +129,7 @@ void MovieList::rankedList(const string& username, vector<Movie>& movieLists, in
 void MovieList::Sort(const MovieSort& sortType) {
     sortType.Sort(tempList);
 }
+
+void MovieList::Filter(const MovieFilter& filterType, const string& filterInput) {
+    filterType.Filter(tempList, filterInput);
+}

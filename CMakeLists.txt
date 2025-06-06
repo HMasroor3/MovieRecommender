@@ -13,6 +13,7 @@ ADD_EXECUTABLE(main
     src/movieList.cpp
     src/movieManager.cpp
     src/MovieSort.cpp
+    src/MovieFilter.cpp
     src/user.cpp
 )
 INCLUDE_DIRECTORIES(header)

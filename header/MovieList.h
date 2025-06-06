@@ -2,6 +2,7 @@
 #define MOVIELIST_H
 #include "Movie.h"
 #include "MovieSort.h"
+#include "MovieFilter.h"
 #include <vector>
 #include <string>
 using namespace std;
@@ -19,6 +20,7 @@ class MovieList{
         Movie search(const string& title); 
         void Print();
         void Sort(const MovieSort& sortType);
+        void Filter(const MovieFilter& filterType, const string& filterInput);
         void rankedList(const string&, vector<Movie>&, int);
 };
 
