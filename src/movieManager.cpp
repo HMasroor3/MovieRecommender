@@ -35,10 +35,10 @@ void MovieManager::MainMenu(User &user, MovieList &movies){
                 WatchLaterMenu(user);
                 break;
             case 5:
-                WatchedMenu(user);
+                WatchedMenu(user, movies);
                 break;
             case 6:
-                FavoritesMenu(user);
+                FavoritesMenu(user, movies);
                 break;
             case 7:
                 cout << "Thank you for using our Movie Recommender! Quitting Program... " << endl;
@@ -86,9 +86,9 @@ void MovieManager::FilterMenu(){
 		getline(cin, filter);
 		cout << endl;
 		
-    		Reset();
+    	Reset();
 		Filter(category, filter);
-		Print();
+		movieList.Print();
 		cout << endl;
   }
 }
@@ -113,42 +113,42 @@ void MovieManager::SortMenu(MovieList &movies){
 						case 'a':{
 							GenreSort genreSort;
 							genreSort.Sort(movies.getMovieList());
-              						Print();
+              				movieList.Print();
 							Reset();
 							break;
             					}	
 						case 'b':{
 							LanguageSort languageSort;
 							languageSort.Sort(movies.getMovieList());
-              						Print();
+              				movieList.Print();
 							Reset();
 							break;
             					}
 						case 'c':{
 							ReleaseDateSort releaseDateSort;
 							releaseDateSort.Sort(movies.getMovieList());
-              						Print();
+              				movieList.Print();
 							Reset();
 							break;
             					}
 						case 'd':{
 							RatingSort ratingSort;
 							ratingSort.Sort(movies.getMovieList());
-             						Print();
+             				movieList.Print();
 							Reset();
 							break;
             					}	
 						case 'e':{
 							RuntimeSort runtimeSort;
 							runtimeSort.Sort(movies.getMovieList());
-              						Print();
+              				movieList.Print();
 							Reset();
 							break;
             					}
 						case 'f':{
 							DirectorSort directorSort;
 							directorSort.Sort(movies.getMovieList());
-              						Print();
+              				movieList.Print();
 							Reset();
 							break;
             						}
@@ -225,23 +225,25 @@ void MovieManager::WatchLaterMenu(User &user){
 				}
         }
 }
-void MovieManager::WatchedMenu(User &user){
+void MovieManager::WatchedMenu(User &user, MovieList &movies){
       char choice = 'z';
-      while(choice != 'd'){
+      while(choice != 'e'){
 		cout << "-----------------------------------" << endl;
 		cout << "    " << user.get_username() << "'s WATCHED LIST      " << endl;
 		cout << "-----------------------------------" << endl;
 		cout << "   [a] View your Watched List" << endl;
 		cout << "   [b] Add Movie to Watched List" << endl;
-		cout << "   [c] Remove Movie rom Watched List" << endl;
-		cout << "   [d] Back to Main Menu " << endl;
+		cout << "   [c] Remove Movie from Watched List" << endl;
+		cout << "   [d] Rank Watched Movies by rating " << endl;
+		cout << "   [e] Back to Main Menu " << endl;
 		cout << endl;
 		cout << "Make a selection: ";
 		cin >> choice;
-		cin.ignore();
 		cout << endl;
 				
 		string movieName;
+		string review;
+		vector<Movie> watchedList = user.getWatchedList();
 		switch(choice){
 			case 'a':
 				user.DisplayList(1);
@@ -249,8 +251,28 @@ void MovieManager::WatchedMenu(User &user){
 				break;
 			case 'b':
 				cout << "Enter the name of the Movie you'd like to add: ";
+				cin.ignore();
 				getline(cin, movieName);
 				user.AddMovie(movieName, 1);
+				cout << endl;
+
+				//add rating to the movie
+              	cout << "Please enter the rating you would like to give the movie(1-5): ";
+                double rating;
+                cin >> rating;
+                user.rateMovie(movieName, rating);
+                cout << endl;
+
+                //add review to the movie
+                cout << "Please enter the review you would like to give the movie: ";
+                cin.ignore();
+                getline(cin, review);
+                user.reviewMovie(movieName, review);
+                cout << endl;
+
+                cout << "Movie added to your watched list successfully!";
+                cout << endl;
+
 				cout << endl;
 				break;
 			case 'c':
@@ -259,11 +281,14 @@ void MovieManager::WatchedMenu(User &user){
 				user.RemoveMovie(movieName, 1);
 				break;
 			case 'd':
+				movies.rankedList(user.get_username(), user.getWatchedList(), 1);
+				break;
+			case 'e':
 				break;
 		}
   }
 }
-void MovieManager::FavoritesMenu(User &user){
+void MovieManager::FavoritesMenu(User &user, MovieList &movies){
 	char choice = 'z';
 	while(choice != 'e'){
 		cout << "-----------------------------------" << endl;
@@ -298,6 +323,7 @@ void MovieManager::FavoritesMenu(User &user){
 				user.RemoveMovie(movieName, 2);
 				break;
 			case 'd':
+				movies.rankedList(user.get_username(), user.getFavoritesList(), 2);
 				break;
 			case 'e':
 				break;

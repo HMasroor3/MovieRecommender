@@ -2,6 +2,7 @@
 #include "../header/Movie.h"
 #include "../header/MovieList.h"
 #include "../header/Date.h"
+#include "../header/MovieSort.h"
 #include <iostream>
 #include <fstream>
 #include <sstream>
@@ -10,6 +11,11 @@
 #include <cstdlib>
 
 using namespace std;
+
+MovieList::MovieList(const std::vector<Movie>& movies) {
+    movieList = movies;
+    tempList = movies;
+}
 
 MovieList::MovieList() {
             std::ifstream file("movie_dataset.csv");
@@ -22,7 +28,7 @@ MovieList::MovieList() {
             getline(file, line);
 
             int i = 0;
-            while(getline(file, line) && i < 100) {
+            while(getline(file, line) && i < 4600) {
                 stringstream ss(line);
                 string input;
                 Movie movie;
@@ -34,7 +40,10 @@ MovieList::MovieList() {
                 getline(ss, movie.title, ',');
                 getline(ss, movie.genre, ',');
                 getline(ss, movie.language, ',');
-                getline(ss, movie.releaseDate, ',');
+                
+                getline(ss, input, ',');
+                if ( input.empty() ) {}
+                else {movie.releaseDate = Date(input);}
 
                 getline(ss, input, ',');
                 if ( input.empty() ) {movie.runtime = 0;}
@@ -73,4 +82,49 @@ Movie MovieList::search(const string& title) {
 
 vector<Movie>& MovieList::getMovieList() {
     return movieList;
+}
+
+void MovieList::Print() {
+    
+    cout << left 
+            << setw(70) <<  "Title" 
+            << right
+            << setw(50) << "Genre"
+            << setw(6)  << "Lang"
+            << setw(12) << "Release"
+            << setw(8)  << "Runtime"
+            << setw(8)  << fixed << setprecision(1) << "Rating"
+            << setw(8)  << " " 
+            << "Director" << endl;
+    
+    cout << "------------------------------------------------------------"
+         << "------------------------------------------------------------"
+         << "------------------------------------------------------------" << endl;
+    
+    for(int i = 0; i < 10; i++) {
+        cout << tempList[i].FormattedDetails() << endl;
+    }
+}
+
+//combine rankedWatchedList and rankedFavoritesList into one function
+void MovieList::rankedList(const string& username, vector<Movie>& movieLists, int listChoice){
+    if(movieLists.empty()){
+        cout << "There are no movies in this list." << endl;
+        return;
+    }
+
+    RatingSort sort;
+    sort.Sort(movieLists);
+
+    if(listChoice == 1){
+        cout << username << "'s Watched List: " << endl;
+    }else if(listChoice == 2){
+        cout << username << "'s Favorites List: " << endl;
+    }
+
+    for(int i=0; i < movieLists.size(); i++){
+        cout << (i + 1) << ". " << movieLists[i].title << " by " << movieLists[i].director << endl;
+        cout << "   Rating: " << movieLists[i].rating << "/10" << endl;
+        cout << endl;
+    }
 }

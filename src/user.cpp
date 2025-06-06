@@ -1,6 +1,6 @@
+#include "../header/User.h"
 #include "../header/Movie.h"
 #include "../header/MovieList.h"
-#include "../header/User.h"
 #include <iostream>
 
 #include <algorithm>
@@ -8,64 +8,6 @@
 #include <vector>
 
 using namespace std;
-
-vector<Movie> User::getRecommendation(string movie) {
-  // Do different filters for this function so that when the user inputs a movie
-  // title, the program filters by genre and then sorting it by director. The
-  // output should be limited to only a few recommendations We will be hard
-  // coding this rather than using map
-
-  vector<Movie> recommendations;
-
-  // Find the movie 
-  Movie foundMovie;
-  bool found = false;
-  for (const Movie &m : movieList.getMovieList()) {
-    if (m.title == movie) {
-      foundMovie = m;
-      found = true;
-      break;
-    }
-  }
-
-  if (!found) {
-    cout << "Movie not found." << endl;
-    return recommendations;  // empty
-  }
-
-  // Loop through all movies and recommend those with the same genre or cast
-  for (const Movie &m : movieList.getMovieList()) {
-    if (m.title != foundMovie.title) {
-
-      bool sharedGenre = m.genre.find(foundMovie.genre) != string::npos || foundMovie.genre.find(m.genre) != string::npos;
-      bool sharedCast = m.cast.find(foundMovie.cast) != string::npos || foundMovie.cast.find(m.cast) != string::npos;
-      bool sharedDirector = m.cast.find(foundMovie.director) != string::npos || foundMovie.director.find(m.director) != string::npos;
-
-      // Output recommendations that match genre or cast
-      if (sharedGenre || sharedCast) {
-        recommendations.push_back(m);
-      }
-
-      // uncomment if we also want to include similar directors to the recommendations
-      if (sharedDirector){
-        recommendations.push_back(m);
-      }
-    }
-  }
-
-  // Sort recommendations by director name alphabetically
-  sort(recommendations.begin(), recommendations.end(),
-       [](const Movie &a, const Movie &b) {
-         return a.director < b.director;
-       });
-
-  //lImit recommendations to 10
-  if (recommendations.size() > 10) {
-    recommendations.resize(10);
-  }
-
-  return recommendations;
-}
 
 void User::set_username(string user_name){
 	username = user_name;
@@ -75,7 +17,7 @@ string User::get_username(){
 	return username;
 }
 
-void User::AddMovie(string& movieName, int listChoice){
+void User::AddMovie(const string& movieName, int listChoice){
 //first find the movie
     Movie movieSearch = movieList.search(movieName);
     if (movieSearch.title == "") {
@@ -148,16 +90,91 @@ void User::RemoveMovie(string name, int typeList) {
 
 
 void User::DisplayList(int number) {
-    std::vector<Movie>* list;
-    if (number == 1) list = &alreadyWatched;
-    else if (number == 2) list = &favorites;
-    else if (number == 3) list = &watchLater;
-    else {
-        std::cout << "Invalid list.\n";
-        return;
-    }
+  vector<Movie> *list;
+  if (number == 1) {
+    list = &alreadyWatched;
 
-    for (int i = 0; i < list->size(); ++i) {
-        std::cout << (i + 1) << ". " << list->at(i).title << " by " << list->at(i).director << "\n";
+    // sort the list by rating
+    sort(list->begin(), list->end(), [](const Movie &a, const Movie &b) {
+      return a.userRating > b.userRating;
+    });
+  } else if (number == 2) {
+    list = &favorites;
+  } else if (number == 3) {
+    list = &watchLater;
+  } else {
+    std::cout << "Invalid list.\n";
+    return;
+  }
+
+  cout << username << "'s Watched list:\n";
+
+  if (list->empty()) {
+    cout << "Your watch list is empty. \n";
+  }
+
+  for (int i = 0; i < list->size(); ++i) {
+    const Movie &m = list->at(i);
+    cout << (i + 1) << ". " << list->at(i).title << " by "
+         << list->at(i).director << "\n";
+
+    // display users rating and reviews
+    if (number == 1) {
+      if (m.userRating != 0) {
+        cout << "   Rating: " << m.userRating << "/5" << endl;
+      }
+
+      if (!m.review.empty()) {
+        cout << "   Your Review: " << m.review << endl;
+      }
+      cout << endl;
     }
+  }
 }
+
+// User rates movies they watched on a scale of 1-5
+void User::rateMovie(const string &movie, double rating) {
+  bool found = false;
+
+  for (Movie &m : alreadyWatched) {
+    if (m.title == movie) {
+      m.userRating = rating;
+      found = true;
+      break;
+    }
+  }
+  if (!found) {
+    cout << "The mentioned movie isn't found in your watched list." << endl;
+  }
+  cout << "Your rating was added successfully!" << endl;
+}
+// Create a function that allows the user to leave a review for a movie that is
+// in their watched list
+void User::reviewMovie(const string &movie, const string &review) {
+  bool found = false;
+  for (Movie &m : alreadyWatched) {
+    if (m.title == movie) {
+      m.review = review;
+      found = true;
+      break;
+    }
+  }
+  if (!found) {
+    cout << "The Movie you have inputted wasn't found in your watched list."
+         << endl;
+    return;
+  }
+  cout << "Your review was added successfully!" << endl;
+}
+
+vector<Movie> &User::getWatchedList() { 
+  return alreadyWatched; 
+}
+
+vector<Movie> &User::getFavoritesList(){
+  return favorites;
+}
+
+const vector<Movie>& User::getFavorites() const { return favorites; }
+const vector<Movie>& User::getWatchLater() const { return watchLater; }
+const vector<Movie>& User::getAlreadyWatched() const { return alreadyWatched; }

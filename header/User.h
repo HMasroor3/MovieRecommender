@@ -19,10 +19,16 @@ class User{
 		string get_username();
 		vector<Movie> getRecommendation(string movie);
 		string username;
-		void AddMovie(string& movieName, int listChoice);	//add movie to a list
+		void AddMovie(const string& movieName, int listChoice);	//add movie to a list
 		void RemoveMovie(string title, int typeList);	//remove movie from a list
 		void DisplayList(int id);	//displays a specific list based on integer passed
-
+		vector<Movie>& getWatchedList();
+		vector<Movie>& getFavoritesList();
+		void rateMovie(const string&, double);
+    	void reviewMovie(const string&, const string&);
+		const vector<Movie>& getFavorites() const;
+		const vector<Movie>& getWatchLater() const;
+		const vector<Movie>& getAlreadyWatched() const;
 };
 
 #endif
