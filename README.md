@@ -53,6 +53,7 @@ Our dataset is based on a kaggle dataset consisting of around 4600 movies, which
  
  ## Screenshots
 ![image](https://github.com/user-attachments/assets/ec0e3586-5e31-4343-aa75-a2c5e319f816)
+![image](https://github.com/user-attachments/assets/aa99dd06-173d-4ff3-be0e-396b20ffbc31)
 ![image](https://github.com/user-attachments/assets/3a9f412f-4fc8-49a8-a94a-459eb815dd3a)
 ![image](https://github.com/user-attachments/assets/101822f2-1289-4189-93bc-b4e9e8024692)
 ![image](https://github.com/user-attachments/assets/cf729f1a-2112-49c7-a740-872585388c3a)
