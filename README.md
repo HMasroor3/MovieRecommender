@@ -63,7 +63,7 @@ Our dataset is based on a kaggle dataset consisting of around 4600 movies, which
 ![image](https://github.com/user-attachments/assets/8648c332-9948-4aa9-a910-c87404bdfb7b)
 ![image](https://github.com/user-attachments/assets/00189032-f852-4a46-88fe-0d93b89e7412)
  ## Installation/Usage
-   # REQUIREMENTS
+   ### REQUIREMENTS
    * Before you run and interact with the program you have to make sure you have the following:
       * Visual Studie Code/VsCode
         > Link: https://code.visualstudio.com/download
@@ -76,7 +76,7 @@ Our dataset is based on a kaggle dataset consisting of around 4600 movies, which
       * A C++ compiler
       * Access to GitHub
         
-  # INSTALLATION INSTRUCTIONS
+  ### INSTALLATION INSTRUCTIONS
    * Clone the repository by using the following command on either the VsCode or computer CMD:
       > * How to open a terminal:
       >   * Shortcut: **Ctrl + (backtick)** for windows and **Cmd + (backtick)** for macOS
@@ -89,7 +89,7 @@ Our dataset is based on a kaggle dataset consisting of around 4600 movies, which
     > * Select File -> Open Folder and then choose the directory
     > * If you haven’t already installed the necessary tools or compilers, VsCode will prompt you to install what is needed once you open one of .cpp files.
 
-# USAGE INSTRUCTIONS
+### USAGE INSTRUCTIONS
  * Build the program inVsCode terminal by doing the following:
    >  * Build the program in VsCode terminal by doing the following:
    >    *  cmake .
