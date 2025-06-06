@@ -3,11 +3,19 @@
 > Authors: [Hooman Masroor](https://github.com/HMasroor3), [Marina Wild](https://github.com/marinawild), [Arsenii Vasilev](https://github.com/arsushin), [Samantha Placito Melendrez](https://github.com/splacito12)
 
 ## Project Description
->    This project gives us the opportunity to apply some of the more complex data structures that we learned about, such as graphs, and there is a clear need for object oriented programming in this project. Classes are a crucial component of object-oriented programming and being able to apply our knowledge from previous cs courses to build a functional program is very interesting and fulfilling, and will even provide us with skills that can be applicable to future internships/jobs. Furthermore, we will also need to use databases for our project, which will be fun to learn about.
->    We are planning on using C++ to implement the project. We also would need to find a movie dataset that contains attributes about the movie, such as genre, main actor, director, release year, language, etc. We will most likely use the Standard Template Library for data structures like maps and vectors and we also found a dataset on kaggle.com of 4,800 movies with titles, genres, actors, dates, languages, etc. 
->    The user will be interacting with this application through the command line. The user has two main ways of input for this project. One is applying a series of "filters" that will make the program output a list of movies that best match the filters. Second is an input of a movie name, and the program returning a list of related movies that the user might like.
->    Some features of our program are a filter system based on different categories, like genre, director, etc. Recommending related movies based on an input movie name. A "watch later" list, where the user can add all the movies they want to watch in the future. Because we want a feature for a watch list, we may want to add features like user profiles and a watch history, if time permits. We want to incorporate a "plan to watch" and an "already watched list", as well as the ability to store ratings for movies that were already watched.
->    
+>   This project gave our team the opportunity to apply key concepts from our computer science coursework, including object-oriented programming, data structures, file I/O, unit tests and continuous integration. We implemented the project in c++, using a class-based design to organize program functionality into components like Movie, User, MovieManager, and MovieList.
+>
+> Our application runs through the command line interface and allows users to interact with a movie dataset using three main approaches:
+- Filtering: Users can apply filters such as genre, language, release year, and director to view matching movies.
+- Recommendations: Users can input the name of a movie they like, and the system returns a list of similar or related movies.
+- Sorting: User can choose to sort the movie set by features like ratings, date, genre, director, etc.
+>Additional features:
+- A Watch Later list, for saving movies to view in the future
+- A Watched List, where the user can add ratings and reviews to watched movies.
+- A Favorites List, where they can add their top movies and also rate and review them
+Our dataset is based on a kaggle dataset consisting of around 4600 movies, which includes attributes such as title, genre, actors, director, release year, and language.
+>    We also used unit tests through Google Tests, Continuous Integration through Github Actions and Valgrind Memcheck to ensure our program functions as expected.
+> 
 ### Navigation Diagram
 ![User diagram](https://github.com/user-attachments/assets/1468d51e-078b-4d9a-8c01-394f27277894)
 
