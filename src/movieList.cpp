@@ -126,6 +126,6 @@ void MovieList::rankedList(const string& username, vector<Movie>& movieLists, in
     }
 }
 
-void MovieList::Sort(MovieSort& sortType) {
+void MovieList::Sort(const MovieSort& sortType) {
     sortType.Sort(tempList);
 }

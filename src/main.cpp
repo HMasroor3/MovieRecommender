@@ -18,7 +18,14 @@ int main() {
 
     movies.Print();
 
-    // movies.Sort(());
+    movies.Sort(GenreSort());
+
+    movies.Print();
+
+    movies.Sort(ReleaseDateSort());
+
+    movies.Print();
+
 
     return 0;
 }
