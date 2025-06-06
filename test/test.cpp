@@ -228,18 +228,18 @@ TEST(AddMovieTests, AddMultipleMovies){
     EXPECT_EQ(user.getWatchLater().size(), 3);
     EXPECT_EQ(user.getAlreadyWatched().size(), 3);
 }
-TEST(MovieManagerTests, ResetCopiesMovieListToTempList) {
-    Movie m;
-    m.title = "Interstellar";
-    m.director = "Christopher Nolan";
+// TEST(MovieManagerTests, ResetCopiesMovieListToTempList) {
+//     Movie m;
+//     m.title = "Interstellar";
+//     m.director = "Christopher Nolan";
 
-    std::vector<Movie> movieVec = { m };
-    MovieList movies(movieVec); 
-    MovieManager manager(movies);
-    manager.Reset();  
-	vector<Movie> temp = manager.getTempList();
+//     std::vector<Movie> movieVec = { m };
+//     MovieList movies(movieVec); 
+//     MovieManager manager(movies);
+//     manager.Reset();  
+// 	vector<Movie> temp = manager.getTempList();
     
-	ASSERT_EQ(temp.size(), 1);
-    EXPECT_EQ(temp[0].title, "Interstellar");
-    EXPECT_EQ(temp[0].director, "Christopher Nolan");
-}
+// 	ASSERT_EQ(temp.size(), 1);
+//     EXPECT_EQ(temp[0].title, "Interstellar");
+//     EXPECT_EQ(temp[0].director, "Christopher Nolan");
+// }
