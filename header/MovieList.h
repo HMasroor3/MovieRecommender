@@ -18,7 +18,7 @@ class MovieList{
         vector<Movie>& getMovieList();
         Movie search(const string& title); 
         void Print();
-        void Sort();
+        void Sort(MovieSort& sortType);
         void rankedList(const string&, vector<Movie>&, int);
 };
 

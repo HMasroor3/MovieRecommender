@@ -25,7 +25,7 @@ MovieList::MovieList() {
             getline(file, line);
 
             int i = 0;
-            while(getline(file, line) && i < 4600) {
+            while(getline(file, line) && i < 100) {
                 stringstream ss(line);
                 string input;
                 Movie movie;
@@ -126,6 +126,6 @@ void MovieList::rankedList(const string& username, vector<Movie>& movieLists, in
     }
 }
 
-void MovieList::Sort() {
-    cout << "sort!";
+void MovieList::Sort(MovieSort& sortType) {
+    sortType.Sort(tempList);
 }
