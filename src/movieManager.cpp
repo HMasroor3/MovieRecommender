@@ -56,9 +56,9 @@ void MovieManager::MainMenu(User &user, MovieList &movies){
 void MovieManager::FilterMenu(){
   char choice = 'z';
 	while(choice != 'f'){
-	  cout << "---------------------" << endl;
-	  cout << "    MOVIE FILTER    " << endl;
-	  cout << "---------------------" << endl;
+	  	cout << "---------------------" << endl;
+	  	cout << "    MOVIE FILTER    " << endl;
+	  	cout << "---------------------" << endl;
 		cout << endl;
 		cout << "Choose a Filter: " << endl;
 		cout << "  [a] Title " << endl;
@@ -73,11 +73,11 @@ void MovieManager::FilterMenu(){
 		cin.ignore();
 					//user.SortBy(choice);
 		int category;
-		if(choice == 'a') category = Title;
-		else if(choice == 'b') category = Genre;
-		else if(choice == 'c') category = Language;
-	  	else if(choice == 'd') category = Director;
-		else if(choice == 'e') category = Cast;
+		if(choice == 'a') 	   category = TITLE;
+		else if(choice == 'b') category = GENRE;
+		else if(choice == 'c') category = LANGUAGE;
+	  	else if(choice == 'd') category = DIRECTOR;
+		else if(choice == 'e') category = CAST;
 		else if(choice == 'f') break;
 		else {
 			cout << "Invalid entry, please try again" << endl;
@@ -89,74 +89,52 @@ void MovieManager::FilterMenu(){
 		getline(cin, filter);
 		cout << endl;
 		
-    		Reset();
 		Filter(category, filter);
 		movieList.Print();
 		cout << endl;
   }
+
+  movieList.Reset();
 }
 
 void MovieManager::SortMenu(MovieList &movies){
-        char sortSelection = 'z';
-				while(sortSelection != 'g'){
-					cout << "---------------------------" << endl;
-					cout << "      SORT MOVIES BY      " << endl;
-					cout << "---------------------------" << endl;
-					cout << "   [a] Genre " << endl;
-					cout << "   [b] Language" << endl;
-					cout << "   [c] Release Date" << endl;
-					cout << "   [d] Rating " << endl;
-					cout << "   [e] Runtime" << endl;
-					cout << "   [f] Director" << endl;
-					cout << "   [g] Back to Main Menu " << endl;
-					cout << endl;
-					cout << "Make a selection: ";
-					cin >> sortSelection;
-					switch(sortSelection){
-						case 'a':{
-							GenreSort genreSort;
-							genreSort.Sort(movies.getMovieList());
-              				movieList.Print();
-							Reset();
-							break;
-            					}	
-						case 'b':{
-							LanguageSort languageSort;
-							languageSort.Sort(movies.getMovieList());
-              				movieList.Print();
-							Reset();
-							break;
-            					}
-						case 'c':{
-							ReleaseDateSort releaseDateSort;
-							releaseDateSort.Sort(movies.getMovieList());
-              				movieList.Print();
-							Reset();
-							break;
-            					}
-						case 'd':{
-							RatingSort ratingSort;
-							ratingSort.Sort(movies.getMovieList());
-             				movieList.Print();
-							Reset();
-							break;
-            					}	
-						case 'e':{
-							RuntimeSort runtimeSort;
-							runtimeSort.Sort(movies.getMovieList());
-              				movieList.Print();
-							Reset();
-							break;
-            					}
-						case 'f':{
-							DirectorSort directorSort;
-							directorSort.Sort(movies.getMovieList());
-              				movieList.Print();
-							Reset();
-							break;
-            						}
-					}    
-				}
+	char choice = 'z';
+		while(choice != 'g'){
+			cout << "---------------------------" << endl;
+			cout << "	    SORT MOVIES BY      " << endl;
+			cout << "---------------------------" << endl;
+			cout << "   [a] Title" << endl;
+			cout << "   [b] Genre" << endl;
+			cout << "   [c] Language" << endl;
+			cout << "   [d] Release Date" << endl;
+			cout << "   [e] Runtime " << endl;
+			cout << "   [f] Rating" << endl;
+			cout << "   [g] Director" << endl;
+			cout << "   [h] Back to Main Menu" << endl;
+			cout << endl;
+			cout << "Make a selection: ";
+			cin >> choice;
+			
+			int category;
+			if(choice == 'a') 	   category = TITLE;
+			else if(choice == 'b') category = GENRE;
+			else if(choice == 'c') category = LANGUAGE;
+			else if(choice == 'd') category = RELEASE_DATE;
+			else if(choice == 'e') category = RUNTIME;
+			else if(choice == 'f') category = RATING;
+			else if(choice == 'g') category = DIRECTOR;
+			else if(choice == 'f') break;
+			else {
+			cout << "Invalid entry, please try again" << endl;
+			break;
+			}
+
+			Sort(category);
+			movieList.Print();
+			cout << endl;
+	}
+	
+	movieList.Reset();
 }
 
 void MovieManager::RecommendationMenu(User &user){
@@ -348,43 +326,63 @@ void MovieManager::FavoritesMenu(User &user, MovieList &movies){
 		}
 	}
 }
-void MovieManager::Reset() {
-    tempList = movieList.getMovieList();
+
+// void MovieManager::Reset() {
+//     tempList = movieList.getMovieList();
+// }
+
+// void MovieManager::Print() {
+//      for(int i = 0; i < 10; i++) {
+//                 cout << (i+1) << ". " << tempList[i].title << " by " << tempList[i].director << endl;
+//             }
+// }
+
+void MovieManager::Filter(int category, string& filterInput) {
+	switch(category) {
+		case TITLE:
+			movieList.Filter(TitleFilter(), filterInput);
+			break;
+		case GENRE:
+			movieList.Filter(GenreFilter(), filterInput);
+			break;
+		case LANGUAGE:
+			movieList.Filter(LanguageFilter(), filterInput);
+			break;
+		case DIRECTOR:
+			movieList.Filter(DirectorFilter(), filterInput);
+			break;
+		case CAST:
+			movieList.Filter(CastFilter(), filterInput);
+			break;
+		default:
+			break;
+	}
 }
 
-void MovieManager::Print() {
-     for(int i = 0; i < 10; i++) {
-                cout << (i+1) << ". " << tempList[i].title << " by " << tempList[i].director << endl;
-            }
+void MovieManager::Sort(int category) {
+	switch(category) {
+		case TITLE:
+			movieList.Sort(TitleSort());
+			break;
+		case GENRE:
+			movieList.Sort(GenreSort());
+			break;
+		case LANGUAGE:
+			movieList.Sort(LanguageSort());
+			break;
+		case RELEASE_DATE:
+			movieList.Sort(ReleaseDateSort());
+			break;
+		case RUNTIME:
+            movieList.Sort(RuntimeSort());
+            break;
+        case RATING:
+            movieList.Sort(RatingSort());
+            break;
+		case DIRECTOR:
+			movieList.Sort(DirectorSort());
+			break;
+		default:
+			break;
+	}
 }
-
-void MovieManager::Filter(int category, string filterInput) {
-            int res;
-            for (int i = tempList.size() - 1; i >= 0; --i) {    
-                // int res = tempList[i].genre.find(filterInput);
-	            
-                switch(category) {
-                    case Title:
-                        res = tempList[i].title.find(filterInput);
-                        break;
-                    case Genre:
-                        res = tempList[i].genre.find(filterInput);
-                        break;
-                    case Language:
-                        res = tempList[i].language.find(filterInput);
-                        break;
-                    case Director:
-                        res = tempList[i].director.find(filterInput);
-                        break;
-                    case Cast:
-                        res = tempList[i].cast.find(filterInput);
-                        break;
-                    default:
-                        break;
-                }
-                
-                if (res == string::npos) {
-                    tempList.erase(tempList.begin() + i);
-                }
-            }
-        }

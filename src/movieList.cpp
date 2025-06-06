@@ -10,7 +10,7 @@
 using namespace std;
 
 MovieList::MovieList(const std::vector<Movie>& movies) {
-    movieList = movies;
+    masterList = movies;
     tempList = movies;
 }
 
@@ -57,19 +57,19 @@ MovieList::MovieList() {
                 getline(ss, movie.cast, ',');
                 getline(ss, movie.director, ',');
 
-                movieList.push_back(movie);
+                masterList.push_back(movie);
                 i++;
             }
 
             file.close();
 
-            tempList = movieList;
+            tempList = masterList;
         }
 
 Movie MovieList::search(const string& title) {
-    for (int i = 0; i < movieList.size(); i++) {
-        if (movieList[i].title == title) {
-            return movieList[i];
+    for (int i = 0; i < masterList.size(); i++) {
+        if (masterList[i].title == title) {
+            return masterList[i];
         }
     }
     Movie m;
@@ -78,7 +78,7 @@ Movie MovieList::search(const string& title) {
 }
 
 vector<Movie>& MovieList::getMovieList() {
-    return movieList;
+    return masterList;
 }
 
 void MovieList::Print() {
@@ -132,4 +132,8 @@ void MovieList::Sort(const MovieSort& sortType) {
 
 void MovieList::Filter(const MovieFilter& filterType, const string& filterInput) {
     filterType.Filter(tempList, filterInput);
+}
+
+void MovieList::Reset() {
+    tempList = masterList;
 }

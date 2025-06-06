@@ -8,14 +8,11 @@ using namespace std;
 
 class MovieManager {
 	private:
-		MovieList& movieList;
-    	vector<Movie> tempList;
+		MovieList movieList;
+		void Filter(int category, string& filterInput);
+		void Sort(int category);
 	public:
-		MovieManager(MovieList& m) : movieList(m), tempList(m.getMovieList()) {}
-		void Print();
-		void Filter(int category, string filterInput);
-		void Sort();
-		void Reset();
+		MovieManager(MovieList& m) : movieList(m) {}
 		void MainMenu(User &user, MovieList &movies);
     	void FilterMenu();
     	void SortMenu(MovieList &movies);
@@ -23,7 +20,7 @@ class MovieManager {
     	void WatchLaterMenu(User &user);
     	void WatchedMenu(User &user, MovieList &movies);
     	void FavoritesMenu(User &user, MovieList &movies);
-		vector<Movie> getTempList() const { return tempList; }
+		// vector<Movie> getTempList() const { return tempList; }
 };
 
 #endif
