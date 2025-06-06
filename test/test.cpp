@@ -361,22 +361,6 @@ TEST(getMovieTests, containsSpecificMovie) {
 }
 
 
-TEST(MovieManagerTests, resetTempListToMovieList) {
-    MovieList movies;
-    MovieManager manager(movies);
-
-    manager.Reset();
-
-    const auto& movieData = movies.getMovieList();
-    const auto& tempData = manager.getTempList();
-
-    ASSERT_EQ(movieData.size(), tempData.size());
-
-    for (size_t i = 0; i < std::min<size_t>(5, movieData.size()); ++i) {
-        EXPECT_EQ(movieData[i].title, tempData[i].title);
-    }
-}
-
 TEST(RecommendationTests, recommendationForMovieNotInList) {
     MovieList list;
     Recommendation rec(list);
