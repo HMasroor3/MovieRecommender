@@ -47,5 +47,5 @@
  ## Installation/Usage
  > Instructions on installing and running your application
  ## Testing
- > How was your project tested/validated? If you used CI, you should have a "build passing" badge in this README.
+ > Our project was tested and validated using unit tests and continuous integration, which includes a passing status badge at the top of the READ.me file. We wrote the unit tests using Google Tests and through this we were able to verify the functionaity of our program. We used the tests to determine whether our program was providing us with expected results. We set up continuous integration through Github Actions and through this we were able to automate the build and determine whether our program is passing everytime we merge a pull request to main or pull from main. Lastly, we used Valgrind memcheck to determine whether or not we had any memory leaks or other memory access related issues and we ultimately found that there were none.
  
