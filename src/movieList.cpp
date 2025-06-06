@@ -1,8 +1,5 @@
 
-#include "../header/Movie.h"
 #include "../header/MovieList.h"
-#include "../header/Date.h"
-#include "../header/MovieSort.h"
 #include <iostream>
 #include <fstream>
 #include <sstream>
@@ -127,4 +124,12 @@ void MovieList::rankedList(const string& username, vector<Movie>& movieLists, in
         cout << "   Rating: " << movieLists[i].rating << "/10" << endl;
         cout << endl;
     }
+}
+
+void MovieList::Sort(const MovieSort& sortType) {
+    sortType.Sort(tempList);
+}
+
+void MovieList::Filter(const MovieFilter& filterType, const string& filterInput) {
+    filterType.Filter(tempList, filterInput);
 }

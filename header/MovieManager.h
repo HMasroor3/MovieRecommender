@@ -1,10 +1,7 @@
 #ifndef MOVIEMANAGER_H
 #define MOVIEMANAGER_H
 #include "MovieList.h"
-#include "Movie.h"
 #include "User.h"
-#include "MovieSort.h"
-#include "Date.h"
 #include <string>
 #include <vector>
 using namespace std;

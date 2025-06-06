@@ -1,6 +1,4 @@
 #include "../header/User.h"
-#include "../header/Movie.h"
-#include "../header/MovieList.h"
 #include <iostream>
 
 #include <algorithm>

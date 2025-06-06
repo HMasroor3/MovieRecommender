@@ -1,7 +1,6 @@
 
 #ifndef USER_H
 #define USER_H
-#include "../header/Movie.h"
 #include "../header/MovieList.h"
 #include <string>
 #include <vector>
