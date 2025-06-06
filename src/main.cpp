@@ -1,5 +1,3 @@
-#include "../header/User.h"
-#include "../header/MovieList.h"
 #include "../header/MovieManager.h"
 #include <iostream>
 #include <string>
