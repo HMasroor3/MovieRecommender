@@ -63,7 +63,52 @@ Our dataset is based on a kaggle dataset consisting of around 4600 movies, which
 ![image](https://github.com/user-attachments/assets/8648c332-9948-4aa9-a910-c87404bdfb7b)
 ![image](https://github.com/user-attachments/assets/00189032-f852-4a46-88fe-0d93b89e7412)
  ## Installation/Usage
- > Instructions on installing and running your application
+   # REQUIREMENTS
+   * Before you run and interact with the program you have to make sure you have the following:
+      * Visual Studie Code/VsCode
+        > Link: https://code.visualstudio.com/download
+      * C++ extension for VsCode
+        > Can be installed from Vscode.
+        >    * Steps:
+        >      1. Launch VsCode
+        >      2. Open the extension tool by pressing on the extension icon that is on the left side of your screen or by using the keyboard shortcut: **Ctrl+Shift+X**
+               3. Find the C++ extension published by Microsoft and install it.
+      * A C++ compiler
+      * Access to GitHub
+        
+  # INSTALLATION INSTRUCTIONS
+   * Clone the repository by using the following command on either the VsCode or computer CMD:
+      > * How to open terminal:
+       >  * Shortcut: **Ctrl + (backtick)** for windows and **Cmd + (backtick)** for macOS
+       >  * Hover your cursor over the view on the very top and then select terminal, from there click on new terminal
+      > * Command:
+      >   * git clone (HTTPS link)
+      >   * Can be found in the green **code<>** tab that hovers close to the *About* on the front page
+
+  * Open the folder in VsCode
+   > * Select File -> Open Folder and then choose the directory
+   > * If you haven’t already installed the necessary tools or compilers, VsCode will prompt you to install what is needed once you open one of .cpp files.
+
+# USAGE INSTRUCTIONS
+ * Build the program inVsCode terminal by doing the following:
+   >  * Build the program in VsCode terminal by doing the following:
+   >    *  cmake .
+   >    *  make
+ * Run the executable in terminal by calling:
+   > * ./bin/main
+  * The moment the program runs you will be met with the following:
+    ![Screenshot 2025-06-05 235010](https://github.com/user-attachments/assets/6223b76a-39fb-46ad-96d7-302c57bdaf3a)
+    > Input your desired username
+  * Once you type your username you will be shown the following menu:
+  ![Screenshot 2025-06-05 234903](https://github.com/user-attachments/assets/60d8bc50-dc92-4ffe-87fb-deb6bdd0af81)
+    > From there, type the number associated to each option.
+    > For example: When you type '1' you will be shown:
+ ![Screenshot 2025-06-05 235313](https://github.com/user-attachments/assets/4b37d923-f470-48fb-be0d-0307c5a20cbe)
+    >  * Type the letter associated to each filtering option
+    >
+* So, in this program, you, as the user, will be bale to do many things such as filter and sort your movies, get recommendations based off a movie that you input once prompted, manage your lists, rank and review movies, etc...
+
+
  ## Testing
  > Our project was tested and validated using unit tests and continuous integration, which includes a passing status badge at the top of the READ.me file. We wrote the unit tests using Google Tests and through this we were able to verify the functionaity of our program. We used the tests to determine whether our program was providing us with expected results. We set up continuous integration through Github Actions and through this we were able to automate the build and determine whether our program is passing everytime we merge a pull request to main or pull from main. Lastly, we used Valgrind memcheck to determine whether or not we had any memory leaks or other memory access related issues and we ultimately found that there were none.
  
